@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AIP 短剧带货｜直播回放复盘</title>
+<style>
+:root{--paper:#f7f4ed;--light:#fffdf8;--ink:#212b26;--muted:#535e56;--line:#dedbd0;--accent:#ac452e;--tint:#eee9de;--dark:#1d2d25;--max:1320px;--sans:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;--serif:"Songti SC","Noto Serif CJK SC","STSong",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.72}
+button,input{font:inherit}
+a,button{touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.top{position:sticky;top:0;z-index:5;background:rgba(247,244,237,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.top-inner{max-width:var(--max);margin:auto;padding:11px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:.91rem;letter-spacing:.08em;font-weight:750;text-decoration:none;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:12px;font-size:.78rem}
+.top-right a{padding:4px 9px;text-underline-offset:4px}
+.hero{background:var(--dark);color:#f7f4e9}
+.hero-inner{max-width:var(--max);margin:auto;padding:62px 30px 55px;display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center}
+.eyebrow{margin:0 0 13px;color:#f5b899;font-size:.81rem;font-weight:740;letter-spacing:.15em}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:var(--serif);font-size:clamp(2.8rem,6vw,5.45rem);letter-spacing:-.095em;line-height:1.08;margin:0 0 19px;font-weight:800}
+h1 span{display:block;font-size:.48em;line-height:1.28;letter-spacing:.02em;color:#e9d9ba;margin-top:12px}
+.hero p.lede{font-size:clamp(1rem,1.7vw,1.18rem);max-width:35em;margin-bottom:20px;color:#f4efe4}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;font-size:.78rem}
+.facts li{border:1px solid #829084;padding:4px 10px;border-radius:99px}
+.hero-art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:0}
+.hero-art figure{margin:0}
+.hero-art img{width:100%;aspect-ratio: .57;display:block;object-fit:cover;object-position:center;border-radius:8px 8px 0 0;border:1px solid #738275}
+.hero-art figcaption{color:#f3eadb;font-size:.72rem;padding-top:5px}
+.hero-art figure:nth-child(2){transform:translateY(-13px)}
+.layout{max-width:var(--max);margin:auto;display:grid;grid-template-columns:226px minmax(0,1fr);gap:42px;padding:29px 30px 78px}
+.sidebar{position:sticky;top:72px;align-self:start;max-height:calc(100dvh - 80px);overflow:auto;padding:4px 9px 8px 0}
+.sidebar nav{display:grid;gap:2px;margin:12px 0 18px}
+.sidebar nav a{display:block;padding:4px 9px;color:var(--muted);font-size:.84rem;text-decoration:none;border-radius:4px}
+.sidebar nav a:hover,.sidebar nav a[aria-current="location"]{background:var(--tint);color:var(--ink)}
+.side-label{font-weight:750;font-size:.78rem;color:var(--accent);margin:0}
+.player{border:1px solid var(--line);border-radius:10px;background:var(--light);padding:8px}
+.video{display:block;width:100%;height:176px;background:#141c17;border-radius:5px;object-fit:contain}
+.player p{color:var(--muted);font-size:.75rem;padding:5px 3px 0;margin:0;line-height:1.5}
+main{min-width:0}
+section{padding:28px 0 35px;border-bottom:1px solid var(--line)}
+section:first-child{padding-top:0}
+h2{font-family:var(--serif);font-weight:800;font-size:clamp(1.85rem,3.5vw,2.75rem);line-height:1.21;letter-spacing:-.06em;margin-bottom:14px}
+h3{font-size:1.05rem;margin-bottom:6px;line-height:1.4}
+p{max-width:75em;margin-bottom:.85em}
+strong{font-weight:760}
+.section-intro{color:var(--muted);margin-bottom:20px;font-size:1rem}
+.kicker{color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.08em;margin-bottom:6px}
+.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:var(--light);border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+.card p:last-child{margin-bottom:0}
+.card p,.card li{font-size:.91rem}
+.callout{border-left:3px solid var(--accent);background:var(--tint);padding:13px 16px;margin:14px 0;border-radius:0 7px 7px 0}
+.callout p:last-child{margin-bottom:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.ts{appearance:none;border:1px solid #ddc6b8;background:#fcf1e8;color:#883721;border-radius:99px;padding:1px 8px;font-size:.76rem;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;line-height:1.65;white-space:nowrap;cursor:pointer;text-decoration:none;display:inline-block}
+.ts:hover{background:#eed5c5}
+.timeline{display:grid;gap:0;list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.timeline li{display:grid;grid-template-columns:102px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.timeline li p{font-size:.89rem;color:var(--muted);margin:3px 0 0}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px;background:var(--light)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--tint);font-weight:760}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:710}
+td .ts{margin:2px 2px 0 0}
+.table-wrap table{min-width:560px}
+.case-list{display:grid;gap:11px}
+.case{background:var(--light);border:1px solid var(--line);border-radius:10px;padding:17px 19px}
+.case h3{font-size:1.17rem;margin-bottom:8px}
+.case .tags{margin-bottom:10px}
+.case dl{margin:0;display:grid;grid-template-columns:102px minmax(0,1fr);gap:8px 10px;font-size:.91rem}
+.case dt{font-weight:750;color:var(--muted)}
+.case dd{margin:0}
+.case ul,.card ul{padding-left:1.4em;margin:6px 0}
+.figure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+.evidence{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--light);margin:0}
+.evidence img{display:block;width:100%;aspect-ratio: .84;object-fit:contain;background:#202d27}
+.figure-open{display:block;width:100%;padding:0;border:0;cursor:zoom-in;background:var(--dark)}
+.image-view{max-width:min(92vw,920px);max-height:94dvh;border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--light);color:var(--ink)}
+.image-view::backdrop{background:#17231bdc}
+.image-view img{display:block;max-width:100%;max-height:77dvh;margin:auto;object-fit:contain}
+.image-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;font-size:.87rem}
+.image-controls button{border:1px solid var(--line);background:var(--paper);border-radius:5px;padding:3px 8px;cursor:pointer}
+.evidence figcaption{padding:7px 10px;font-size:.81rem}
+details{border:1px solid var(--line);padding:10px 13px;border-radius:8px;background:var(--light)}
+summary{cursor:pointer;font-weight:750}
+.transcript-tools{display:flex;gap:8px;align-items:center;margin:12px 0;flex-wrap:wrap}
+.transcript-tools input{min-width:0;flex:1;border:1px solid var(--line);background:var(--paper);padding:7px 10px;border-radius:6px}
+.transcript-tools output{font-size:.78rem;color:var(--muted)}
+.transcript{list-style:none;padding:0;margin:0;max-height:min(58vh,670px);overflow:auto}
+.transcript li{display:grid;grid-template-columns:91px minmax(0,1fr);gap:8px;padding:6px 5px;border-top:1px solid var(--line);font-size:.86rem;line-height:1.58}
+.transcript li[hidden]{display:none}
+.source-notes{color:var(--muted);font-size:.83rem}
+.steps{padding-left:1.55em}
+.steps li{padding:6px 0 6px 3px}
+.steps li::marker{color:var(--accent);font-weight:800}
+footer{padding:20px 0 0;font-size:.78rem;color:var(--muted)}
+@media(max-width:900px){
+ .hero-inner{gap:25px;padding-block:43px}
+ .layout{grid-template-columns:170px minmax(0,1fr);gap:24px;padding-inline:20px}
+ .sidebar{padding-right:0}
+}
+@media(max-width:670px){
+ .top-inner{padding:8px 15px}
+ .top-right{gap:0}
+ .top-right a{padding:5px}
+ .hero-inner{grid-template-columns:1fr;gap:21px;padding:28px 16px 30px}
+ .hero-art{max-width:370px}
+ .hero-art img{aspect-ratio:.83;object-position:center 42%}
+ .hero-art figure:nth-child(2){transform:none}
+ .layout{display:block;padding:14px 15px 48px}
+ .sidebar{position:static;max-height:none;padding:0;margin-bottom:25px}
+ .sidebar nav{display:flex;flex-wrap:wrap;margin:6px 0 10px;gap:3px}
+ .sidebar nav a{background:var(--tint)}
+ .video{height:200px}
+ .card-grid{grid-template-columns:1fr}
+ .figure-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .case dl{grid-template-columns:77px minmax(0,1fr)}
+ .timeline li{grid-template-columns:79px minmax(0,1fr);gap:10px}
+ section{padding-block:24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.top,.sidebar,.transcript-tools,#transcript{display:none}.hero{background:white;color:black}.hero p.lede,h1 span,.eyebrow,.hero-art figcaption{color:black}.layout{display:block;padding:0}.hero-inner{padding:0 0 14px}.card,.case,.evidence,tr{break-inside:avoid}.table-wrap{overflow:visible}.ts{border:none;padding:0}}
+</style>
+<meta name="description" content="AIP 短剧带货完整版复盘，按中文目录浏览踩坑、剧本、选品、制作、投流与问答，并按原片时间查阅转录。">
+<meta property="og:title" content="AIP 短剧带货｜直播回放复盘">
+<meta property="og:description" content="完整复盘、回放时间轴、剧本白板和制作脑图。按章节直接阅读。">
+<meta property="og:image" content="replay-script-cover.jpg">
+<link rel="stylesheet" href="replay.css">
+<script src="replay.js" defer></script>
+<script src="gallery.js" defer></script>
+</head>
+<body id="top">
+<header class="top"><div class="top-inner"><a class="brand" href="#top">AIP 短剧带货</a><nav class="top-right" aria-label="快捷入口"><a href="#chapters">时间轴</a><a href="#transcript">看转录</a><a href="#videos">看视频</a></nav></div></header>
+<header class="hero">
+<div class="hero-inner"><div><p class="eyebrow">直播回放复盘</p><h1>短剧怎么带货<span>从选题、写剧本到发布复盘</span></h1><p class="lede">一条挂车短剧能爆播放，却只卖出几单。老范用团队的失败素材、白板上的红烧肉剧本，以及选品、制作、投流的实际分工，拆开讲了这两种结果为什么会同时发生。</p><ul class="facts"><li>回放 1:41:29</li><li>流程图、白板与口播</li><li>按原片时间查看</li></ul>
+<a class="hero-watch" href="#videos">看三条精选视频</a>
+<nav class="hero-topics" aria-label="复盘主题"><a href="#pitfalls">踩坑</a><a href="#script">剧本</a><a href="#commerce">带货</a><a href="#production">制作</a><a href="#operations">运营</a><a href="#questions">答疑</a></nav></div>
+<div class="hero-art"><figure><img loading="eager" decoding="async" src="replay-speaker.jpg" alt="直播讲解"><figcaption>00:00 · 直播讲解</figcaption></figure><figure><img loading="eager" decoding="async" src="replay-workflow-cover.jpg" alt="制作流程脑图"><figcaption>31:40 · 制作流程脑图</figcaption></figure><figure><img loading="eager" decoding="async" src="replay-script-cover.jpg" alt="白板拆剧本"><figcaption>1:23:30 · 白板拆剧本</figcaption></figure></div></div>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="本页目录与回放">
+<p class="side-label">复盘目录</p>
+<nav aria-label="复盘目录"><a href="#videos">精选视频</a><a href="#overview">先读要点</a><a href="#chapters">回放时间轴</a><a href="#pitfalls">踩坑与诊断</a><a href="#script">剧本与案例</a><a href="#commerce">选题、选品与成交</a><a href="#production">制作流程与分镜</a><a href="#operations">账号、投流与分工</a><a href="#numbers">案例数字与口径</a><a href="#questions">其他问答</a><a href="#checklist">一条素材的复盘表</a><a href="#transcript">按章看转录</a></nav>
+<div class="player replay-links" id="player">
+  <p class="side-label">原片与切片</p>
+  <a class="replay-cloud" href="https://www.alipan.com/s/C6AngJTq4TT" target="_blank" rel="noopener">阿里云盘完整回放</a>
+  <a class="replay-secondary" href="#videos">在本页看三条切片</a>
+  <details class="replay-local">
+    <summary>用本地 MP4 同步时间轴</summary>
+    <label for="replay-file">选择已下载的原片</label>
+    <input id="replay-file" type="file" accept="video/mp4,.mp4">
+    <video class="video" id="replay" controls preload="metadata" playsinline hidden></video>
+    <p id="player-note" aria-live="polite">文件仅在当前浏览器播放。</p>
+  </details>
+</div>
+</aside>
+<main>
+<section id="videos" class="gallery" aria-labelledby="videos-title">
+  <h2 id="videos-title">三条精选视频</h2>
+  <div class="gallery-layout">
+    <div class="gallery-cues">
+      <div id="gallery-list" class="gallery-list" aria-label="精选视频列表">
+        <button type="button" aria-pressed="true" data-clip-file="clip-01-web.mp4" data-clip-poster="clip-01.jpg">
+          <strong>50 万播放，只出 5 单</strong><span>22 秒 · 原片 12:53</span>
+        </button>
+        <button type="button" aria-pressed="false" data-clip-file="clip-02-web.mp4" data-clip-poster="clip-02.jpg">
+          <strong>同一个脚本，换品再测</strong><span>22 秒 · 原片 34:57</span>
+        </button>
+        <button type="button" aria-pressed="false" data-clip-file="clip-03-web.mp4" data-clip-poster="clip-03.jpg">
+          <strong>后妈为什么学做红烧肉？</strong><span>26 秒 · 原片 1:22:05</span>
+        </button>
+      </div>
+      <a href="https://www.alipan.com/s/C6AngJTq4TT" target="_blank" rel="noopener" class="gallery-original">阿里云盘完整回放</a>
+      <p class="gallery-error" id="gallery-error" role="status"></p>
+    </div>
+    <div class="gallery-frame" id="gallery-frame">
+      <video id="gallery-video" controls playsinline webkit-playsinline preload="none" aria-label="50 万播放，只出 5 单" poster="clip-01.jpg" src="clip-01-web.mp4">
+        <a href="clip-01-web.mp4">打开视频文件</a>
+      </video>
+      <button id="gallery-start" type="button" aria-label="播放当前视频">▶</button>
+    </div>
+  </div>
+</section>
+<section id="overview" data-nav="先读要点">
+  <p class="kicker">先读要点</p>
+  <h2>播放、成交、利润要分开看</h2>
+  <div class="card-grid">
+    <article class="card"><h3>50 万播放，最终留下 2 单</h3><p>团队早期把剧本和生成交给内容岗，能做出 50 万到 200 万播放的素材，挂车却没转化。最极端一条出了 5 单、退了 3 单。后来讲者自己参与设计商品出场与转化。</p><div class="tags"><button class="ts" type="button" data-seconds="763.00" aria-label="定位原片 12:43">12:43</button> <button class="ts" type="button" data-seconds="779.00" aria-label="定位原片 12:59">12:59</button></div></article>
+    <article class="card"><h3>先找商品在故事里出现的理由</h3><p>后妈想做红烧肉给女儿吃，才有理由学菜、下厨、用调料。角色的目的把观众从家庭冲突带到教做菜，再由做菜展示商品。白板把它归纳成选题、商品展示切口、结尾三段。</p><div class="tags"><button class="ts" type="button" data-seconds="4759.00" aria-label="定位原片 1:19:19">1:19:19</button> <button class="ts" type="button" data-seconds="4901.00" aria-label="定位原片 1:21:41">1:21:41</button> <button class="ts" type="button" data-seconds="5061.00" aria-label="定位原片 1:24:21">1:24:21</button></div></article>
+    <article class="card"><h3>运营定选题和选品，编剧解决怎么写</h3><p>运营判断哪类故事有人看、哪些货有人买，编剧落实站位、动作、情绪、对白和冲突，生成剪辑把剧本做成可发布素材，投手负责投放。</p><div class="tags"><button class="ts" type="button" data-seconds="1581.00" aria-label="定位原片 26:21">26:21</button> <button class="ts" type="button" data-seconds="2169.00" aria-label="定位原片 36:09">36:09</button> <button class="ts" type="button" data-seconds="2479.00" aria-label="定位原片 41:19">41:19</button></div></article>
+    <article class="card"><h3>按一条素材算账，再决定放量</h3><p>同时看支付成交、退款、投流消耗、自然成交和素材成本。直播拿同样 100 万销售额对比两种消耗，提醒听众别从 GMV 直接推断利润。</p><div class="tags"><button class="ts" type="button" data-seconds="508.00" aria-label="定位原片 08:28">08:28</button> <button class="ts" type="button" data-seconds="556.00" aria-label="定位原片 09:16">09:16</button> <button class="ts" type="button" data-seconds="4453.00" aria-label="定位原片 1:14:13">1:14:13</button></div></article>
+  </div>
+  <div class="callout"><p><strong>只回看三段</strong>　先看 <button class="ts" type="button" data-seconds="688.00" aria-label="定位原片 11:28">11:28</button>，听旧稿翻做和流量不转化的教训。再看 <button class="ts" type="button" data-seconds="2922.00" aria-label="定位原片 48:42">48:42</button>，听商品切口和成交机制。最后看 <button class="ts" type="button" data-seconds="4759.00" aria-label="定位原片 1:19:19">1:19:19</button>，跟着白板看完整的剧本框架。</p></div>
+</section>
+
+<section id="chapters" data-nav="回放时间轴">
+  <h2>回放时间轴</h2>
+  <p class="section-intro">点时间查看对应原话。听完整回放可打开阿里云盘，也可以选择本地原片，让时间点同步到播放器。</p>
+  <ol class="timeline">
+    <li><div><button class="ts" type="button" data-seconds="20.00" aria-label="定位原片 00:20">00:20</button></div><div><strong>开场、团队背景和转型</strong><p>老业务以短视频混剪挂车为主。讲者回顾高溢价违规、品控趋严、利润被人力物料摊薄，以及美食桌拍、真人出镜、AI 短剧之间的内容变化。</p></div></li>
+    <li><div><button class="ts" type="button" data-seconds="428.00" aria-label="定位原片 07:08">07:08</button></div><div><strong>AI 素材、GMV 与利润</strong><p>对比真人出镜和 AI 素材的团队案例，说明自然、付费和利润需要分别看。随后讲旧爆款复用、生成成本与长线投入。</p></div></li>
+    <li><div><button class="ts" type="button" data-seconds="1145.00" aria-label="定位原片 19:05">19:05</button></div><div><strong>平台要什么、团队怎么搭</strong><p>讲者从平台的内容体验和商业化解释同质化、营销过重、商品质量等风险，再用思维导图讲前端、中端、后端。</p></div></li>
+    <li><div><button class="ts" type="button" data-seconds="1567.00" aria-label="定位原片 26:07">26:07</button></div><div><strong>选题、选品与岗位交接</strong><p>视频号、抖音和红果的案例如何看，跟爆品为什么尽量留在同一类目，接下来谁写稿、谁抽卡、谁发、谁投。</p></div></li>
+    <li><div><button class="ts" type="button" data-seconds="2564.00" aria-label="定位原片 42:44">42:44</button></div><div><strong>第一轮答疑</strong><p>答首审与投中复审、起量后的掉量、短期号和长期号、品牌单、5–15 分钟的素材，以及价格、组合、卖点三类成交信号。</p></div></li>
+    <li><div><button class="ts" type="button" data-seconds="3347.00" aria-label="定位原片 55:47">55:47</button></div><div><strong>内容生产脑图</strong><p>对标视频转剧本、内容优化、分镜提示词、角色与声音资产、视频生成、剪辑清理和封面。</p></div></li>
+    <li><div><button class="ts" type="button" data-seconds="3640.00" aria-label="定位原片 1:00:40">1:00:40</button></div><div><strong>第二轮答疑</strong><p>工具和画质怎么选，长短时长和投放经验，短引与短挂、抽卡可用率、投与停、自然流的判断、小预算测试。</p></div></li>
+    <li><div><button class="ts" type="button" data-seconds="4655.00" aria-label="定位原片 1:17:35">1:17:35</button></div><div><strong>白板拆剧本</strong><p>围绕流量、差异和转化，讲关系怎么换、做菜理由怎么找、结尾怎么收和互动怎么接。</p></div></li>
+    <li><div><button class="ts" type="button" data-seconds="5264.00" aria-label="定位原片 1:27:44">1:27:44</button></div><div><strong>预算、红果选题与运营回顾</strong><p>补充后妈和大学生案例的灵感来源、学员自然流出单、自家人员排班和账号管理。</p></div></li>
+    <li><div><button class="ts" type="button" data-seconds="5549.00" aria-label="定位原片 1:32:29">1:32:29</button></div><div><strong>内容风险、授权和收尾</strong><p>讲原创形象举证、2 条流量搭 1 条营销、授权素材投放、周更新节奏。最后介绍团队与培训服务。</p></div></li>
+  </ol>
+</section>
+
+<section id="pitfalls" data-nav="踩坑与诊断">
+  <h2>踩过的坑，怎么定位</h2>
+  <p class="section-intro">按症状查原因。直播中提到的限流、复审和推流解释是讲者根据自家案例作的判断。</p>
+  <div class="table-wrap"><table><thead><tr><th scope="col">遇到的问题</th><th scope="col">直播里的例子</th><th scope="col">下一步该看什么</th></tr></thead><tbody>
+    <tr><td>混剪挂车越做越薄</td><td>讲者说原业务毛利十几个点，摊掉人员物料后只剩个位数，后来砍掉纯混剪。</td><td>先按退款、投流、物料、人员重算。规模增长未必能覆盖新成本。 <button class="ts" type="button" data-seconds="232.00" aria-label="定位原片 03:52">03:52</button> <button class="ts" type="button" data-seconds="284.00" aria-label="定位原片 04:44">04:44</button></td></tr>
+    <tr><td>播放爆，货没卖出去</td><td>50 万播放，5 单、退 3 单。早期编导能做停留，团队没给脚本设计转化。</td><td>沿播放 → 商品点击 → 成交 → 退款找断点。重点回看商品第一次露出时，观众有没有购买理由。 <button class="ts" type="button" data-seconds="763.00" aria-label="定位原片 12:43">12:43</button> <button class="ts" type="button" data-seconds="779.00" aria-label="定位原片 12:59">12:59</button></td></tr>
+    <tr><td>反复套旧爆款</td><td>后妈、保姆、大学生等本子重新打，团队看到爆率变低，同时反映违规率上升。</td><td>优先验证新的角色选择、行动和因果。仅换称呼或外观，核心冲突和广告推销常会一眼可辨。 <button class="ts" type="button" data-seconds="688.00" aria-label="定位原片 11:28">11:28</button> <button class="ts" type="button" data-seconds="4779.00" aria-label="定位原片 1:19:39">1:19:39</button></td></tr>
+    <tr><td>选题的人群与商品错位</td><td>用同一类冲突吸引来的人，并不一定会买你手上的货。讲者用日用品和不同年龄受众举例。</td><td>看片前先写一句「谁在什么场景为什么会买」。校验选题吸引的观众和商品实际服务的观众。 <button class="ts" type="button" data-seconds="1744.00" aria-label="定位原片 29:04">29:04</button> <button class="ts" type="button" data-seconds="1779.00" aria-label="定位原片 29:39">29:39</button></td></tr>
+    <tr><td>一天换一个类目</td><td>一直跟别人的爆品，团队来不及学透商品的用法、比较和反对理由，写广告段时只能硬塞。</td><td>在同一类目积累。用多个素材看趋势，区分货本身、镜头和价格机制的影响。 <button class="ts" type="button" data-seconds="1890.00" aria-label="定位原片 31:30">31:30</button> <button class="ts" type="button" data-seconds="2040.00" aria-label="定位原片 34:00">34:00</button></td></tr>
+    <tr><td>爆品下滑，只重剪剧情</td><td>红烧酱的点转据讲者说从约 25% 掉到十多，换同类糖醋汁、保留可用剧本，回到约 26%，之后又回落。</td><td>当内容形态相近但点转持续降，回查商品、价格、竞争和疲劳。直播未交代点转的精确分母。 <button class="ts" type="button" data-seconds="2078.00" aria-label="定位原片 34:38">34:38</button> <button class="ts" type="button" data-seconds="2093.00" aria-label="定位原片 34:53">34:53</button> <button class="ts" type="button" data-seconds="2111.00" aria-label="定位原片 35:11">35:11</button></td></tr>
+    <tr><td>把产品硬插进矛盾</td><td>直播举了两个反面例子。人物吵架时突兀地要下厨，或叫秘书宣布新产品。</td><td>检查去掉旁白后角色还有没有行动理由。产品要服务这场戏眼下要做的事。 <button class="ts" type="button" data-seconds="1929.00" aria-label="定位原片 32:09">32:09</button> <button class="ts" type="button" data-seconds="4901.00" aria-label="定位原片 1:21:41">1:21:41</button></td></tr>
+    <tr><td>企图用一套提示词包办</td><td>同款分镜提示词，转场和人物连贯程度仍有差异。讲者把差异归到人手修正。</td><td>先检查说话人与反应镜头、视线和站位、表情和动作连续，再决定具体重抽哪一镜。 <button class="ts" type="button" data-seconds="3386.00" aria-label="定位原片 56:26">56:26</button> <button class="ts" type="button" data-seconds="3407.00" aria-label="定位原片 56:47">56:47</button></td></tr>
+    <tr><td>把画质当爆量原因</td><td>直播有人用 480p 超分跑出千万播放，讲者认为内容、账号和竞争也会影响。团队也说 720p 是常用取舍。</td><td>同剧本同场景比较可用镜头质量与抽卡花费，再结合真实留存和成交判断。 <button class="ts" type="button" data-seconds="3569.00" aria-label="定位原片 59:29">59:29</button> <button class="ts" type="button" data-seconds="3671.00" aria-label="定位原片 1:01:11">1:01:11</button></td></tr>
+    <tr><td>首审过了就当一路畅通</td><td>团队体感首审约 80% 过，起量后的复审又会卡一批。讲者说十一月中途熔断更频繁。</td><td>在台账里分开记录首审、投中复审和原内容审核。留存实际通知与申诉结果。 <button class="ts" type="button" data-seconds="2622.00" aria-label="定位原片 43:42">43:42</button> <button class="ts" type="button" data-seconds="2672.00" aria-label="定位原片 44:32">44:32</button> <button class="ts" type="button" data-seconds="4417.00" aria-label="定位原片 1:13:37">1:13:37</button></td></tr>
+    <tr><td>爆一条后，低播放即判限流</td><td>讲者把单条爆后下一条只有几千，和多个账号反复用近似稿的情况分开回答。</td><td>先核对发布反馈、内容重合、题材、是否带货和数据样本。单条波动无法确认平台是否限流。 <button class="ts" type="button" data-seconds="2748.00" aria-label="定位原片 45:48">45:48</button> <button class="ts" type="button" data-seconds="3175.00" aria-label="定位原片 52:55">52:55</button></td></tr>
+    <tr><td>只看成交金额或付费表面的 ROI</td><td>有素材付费 ROI 约 1.5，停投后继续拿到 50 多万曝光、卖 4 万多。也有压低出价就不跑、抬价后利润变薄的提问。</td><td>对齐素材、时间和归因口径，并看总成交与真实利润。缩量后仍保本，和靠加价才能跑，是两种状况。 <button class="ts" type="button" data-seconds="3238.00" aria-label="定位原片 53:58">53:58</button> <button class="ts" type="button" data-seconds="4562.00" aria-label="定位原片 1:16:02">1:16:02</button></td></tr>
+    <tr><td>把做出一条片当作跑通业务</td><td>讲者按每条 100–150 元举例，生成之外还有剧本、分镜、抽卡、剪辑、发片、投手和试错期。</td><td>日更一条的生成费估算约 3,000 元/月，另外核算人力与测试预算，先弄清可承受多久无数据。 <button class="ts" type="button" data-seconds="899.00" aria-label="定位原片 14:59">14:59</button> <button class="ts" type="button" data-seconds="917.00" aria-label="定位原片 15:17">15:17</button> <button class="ts" type="button" data-seconds="937.00" aria-label="定位原片 15:37">15:37</button></td></tr>
+    <tr><td>授权范围与平台审核混为一谈</td><td>团队的自有人物素材有出镜证明，讲者说举证后申诉有过成功案例。授权素材另有团队内部测试节奏。</td><td>给人物、声音、素材和品牌留可追溯的授权记录，遇到实际违规提示再逐项核对。 <button class="ts" type="button" data-seconds="5571.00" aria-label="定位原片 1:32:51">1:32:51</button> <button class="ts" type="button" data-seconds="5809.00" aria-label="定位原片 1:36:49">1:36:49</button></td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="script" data-nav="剧本与案例">
+  <h2>白板上的三段式剧本</h2>
+  <div class="figure-grid"><figure class="evidence"><a class="figure-open" href="replay-script-questions.jpg" target="_blank" rel="noopener" aria-label="放大查看先确定选题与要解决的三个问题"><img loading="lazy" decoding="async" src="replay-script-questions.jpg" alt="先确定选题与要解决的三个问题"></a><figcaption><button class="ts" type="button" data-seconds="4820.00" aria-label="定位原片 1:20:20">1:20:20</button> 先确定选题与要解决的三个问题</figcaption></figure><figure class="evidence"><a class="figure-open" href="replay-cooking-entry.jpg" target="_blank" rel="noopener" aria-label="放大查看把市面上验证过的教做菜方式接进来"><img loading="lazy" decoding="async" src="replay-cooking-entry.jpg" alt="把市面上验证过的教做菜方式接进来"></a><figcaption><button class="ts" type="button" data-seconds="5010.00" aria-label="定位原片 1:23:30">1:23:30</button> 把市面上验证过的教做菜方式接进来</figcaption></figure><figure class="evidence"><a class="figure-open" href="replay-script-outline.jpg" target="_blank" rel="noopener" aria-label="放大查看归纳流量、产品切口、结尾与互动"><img loading="lazy" decoding="async" src="replay-script-outline.jpg" alt="归纳流量、产品切口、结尾与互动"></a><figcaption><button class="ts" type="button" data-seconds="5180.00" aria-label="定位原片 1:26:20">1:26:20</button> 归纳流量、产品切口、结尾与互动</figcaption></figure></div>
+  <ol class="steps">
+    <li><strong>开场靠选题拿停留。</strong> 运营给有过流量反馈的题材、受众和待卖商品。编剧把受众熟悉的情境写成马上能识别的关系和矛盾。拆对标时，逐段记下开头触发事件、中段让人想追下去的疑惑、信息揭示后人物的反应。 <button class="ts" type="button" data-seconds="2898.00" aria-label="定位原片 48:18">48:18</button> <button class="ts" type="button" data-seconds="4759.00" aria-label="定位原片 1:19:19">1:19:19</button></li>
+    <li><strong>中段由人物动机带出商品。</strong> 先决定角色想争取什么、为什么现在要做这件事，再决定它要用到怎样的商品，最后把功用写成动作。家庭戏可由矛盾转向学菜、备菜、下锅和试吃，借用成熟美食素材里有效的展示方式。 <button class="ts" type="button" data-seconds="4866.00" aria-label="定位原片 1:21:06">1:21:06</button> <button class="ts" type="button" data-seconds="4936.00" aria-label="定位原片 1:22:16">1:22:16</button> <button class="ts" type="button" data-seconds="4990.00" aria-label="定位原片 1:23:10">1:23:10</button></li>
+    <li><strong>结尾收掉矛盾，再接互动。</strong> 讲者常用和解及家庭关系的落点。角色得在事件里作出变化，最后让互动和故事有关，例如邀请观众评论家庭相处或转给喜欢下厨的人。讲者把评论和流量、转发和转化联系起来，属于其账号体感。 <button class="ts" type="button" data-seconds="5076.00" aria-label="定位原片 1:24:36">1:24:36</button> <button class="ts" type="button" data-seconds="5136.00" aria-label="定位原片 1:25:36">1:25:36</button> <button class="ts" type="button" data-seconds="5148.00" aria-label="定位原片 1:25:48">1:25:48</button></li>
+  </ol>
+  <div class="case-list">
+    <article class="case">
+      <h3>后妈学做红烧肉</h3>
+      <div class="tags"><button class="ts" type="button" data-seconds="4901.00" aria-label="定位原片 1:21:41">1:21:41</button> <button class="ts" type="button" data-seconds="4918.00" aria-label="定位原片 1:21:58">1:21:58</button> <button class="ts" type="button" data-seconds="4952.00" aria-label="定位原片 1:22:32">1:22:32</button> <button class="ts" type="button" data-seconds="5316.00" aria-label="定位原片 1:28:36">1:28:36</button></div>
+      <dl>
+        <dt>直播确认</dt><dd>后妈为了做给女儿吃，才去学红烧肉。讲者说这本是他从零编写，后妈本子的灵感并非来自红果；他另提到大学生本子来自红果。</dd>
+        <dt>可见动作</dt><dd>白板讨论了「去学」「请大厨到家」和「自己原本就是厨师，直接做给女儿看」等路线。最后两种是口头备选，回放没有展示它们作为成片的效果。</dd>
+        <dt>戏为什么成立</dt><dd>角色希望靠一道菜表达关心，做菜是她的主动选择。调料是在她完成行动时出现的道具。她是否愿意做、女儿如何反应，能给广告段前后都留下戏。</dd>
+        <dt>如何改写</dt><dd>先写一行角色迫切想要的结果，再写一次失败或犹豫，最后安排真正推动她下厨的动作或揭示。检查从争执到做菜之间有没有一个能演出来的转折。</dd>
+      </dl>
+    </article>
+    <article class="case">
+      <h3>后妈、后爸、婆媳是不同的关系起点</h3>
+      <div class="tags"><button class="ts" type="button" data-seconds="4834.00" aria-label="定位原片 1:20:34">1:20:34</button> <button class="ts" type="button" data-seconds="4849.00" aria-label="定位原片 1:20:49">1:20:49</button></div>
+      <dl>
+        <dt>直播用法</dt><dd>讲者拿后妈换成后爸、婆媳戏切换到婆婆或儿媳视角，说明同一类情绪入口可由不同关系进入；另举寻亲、抱错女儿等题材，说明题材有观看反馈之后仍需独立设计商品转化。</dd>
+        <dt>拆解方法</dt><dd>分别回答：谁委屈、谁有权决定、观众先知道哪件事、谁最终改变行动。让新的答案落实到人物的选择与行动上。</dd>
+      </dl>
+    </article>
+    <article class="case">
+      <h3>一个流量本，一个营销本</h3>
+      <div class="tags"><button class="ts" type="button" data-seconds="2286.00" aria-label="定位原片 38:06">38:06</button> <button class="ts" type="button" data-seconds="2301.00" aria-label="定位原片 38:21">38:21</button> <button class="ts" type="button" data-seconds="5812.00" aria-label="定位原片 1:36:52">1:36:52</button></div>
+      <dl>
+        <dt>流量脚本</dt><dd>同一 IP 主角可以进入多个契合的冲突和题材。主要任务是留住观众、形成持续观看的理由。脑图示例标了 4 个流量脚本。</dd>
+        <dt>营销脚本</dt><dd>保留故事线和冲突，同时写清角色使用商品的原因、动作、购买信息和故事收尾。脑图示例标了 2 个营销脚本。后段答疑说原创账号通常以 2 条流量配 1 条营销为一组。</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section id="commerce" data-nav="选题、选品与成交">
+  <h2>选人群、选商品、设计成交</h2>
+  <div class="card-grid">
+    <article class="card"><h3>去哪里找题</h3><p>讲者用视频号、抖音找已跑过挂车数据的案例，同时看内容和转化。红果提供内容题材与观看反馈，适合找故事灵感。原生短剧的火只能作为留存线索，挂车仍得重新设计商品段。问到找红果爆款的捷径，他说就是持续刷，看题材能否接上手里的产品。</p><div class="tags"><button class="ts" type="button" data-seconds="1601.00" aria-label="定位原片 26:41">26:41</button> <button class="ts" type="button" data-seconds="1692.00" aria-label="定位原片 28:12">28:12</button> <button class="ts" type="button" data-seconds="1723.00" aria-label="定位原片 28:43">28:43</button> <button class="ts" type="button" data-seconds="5390.00" aria-label="定位原片 1:29:50">1:29:50</button></div></article>
+    <article class="card"><h3>跟爆品时留在同一个类目</h3><p>团队以食品为主，绩效下降时在调味品里换货并复测。商家有自有货时可从自有品找合适剧情。选品至少多看几个不同素材，直播举例对照 3–5 条或 5–8 条，再判断是货、脚本还是竞品变化。</p><div class="tags"><button class="ts" type="button" data-seconds="1890.00" aria-label="定位原片 31:30">31:30</button> <button class="ts" type="button" data-seconds="1965.00" aria-label="定位原片 32:45">32:45</button> <button class="ts" type="button" data-seconds="2040.00" aria-label="定位原片 34:00">34:00</button> <button class="ts" type="button" data-seconds="2093.00" aria-label="定位原片 34:53">34:53</button></div></article>
+    <article class="card"><h3>商品从哪一秒进故事</h3><p>先让观众跟着人物做一件事，再让观众见到商品如何帮忙。对白可以说人物正在处理什么，镜头给出实际用法和结果；讲者用成熟桌拍、真人做菜的演示方式作参考。</p><div class="tags"><button class="ts" type="button" data-seconds="2940.00" aria-label="定位原片 49:00">49:00</button> <button class="ts" type="button" data-seconds="4883.00" aria-label="定位原片 1:21:23">1:21:23</button> <button class="ts" type="button" data-seconds="4990.00" aria-label="定位原片 1:23:10">1:23:10</button></div></article>
+    <article class="card"><h3>把下单理由说成一笔清楚的账</h3><p>讲者顺序是开单、产品是什么、价格和权益、活动量、收口。大致分成低价、组合买赠、功能卖点三类。红烧酱示例是 9.9 元买 5 送 2，到手 7 包；另一例是 39.9 元的 6+2 组合，讲者口述其转化二十多个点。</p><div class="tags"><button class="ts" type="button" data-seconds="2940.00" aria-label="定位原片 49:00">49:00</button> <button class="ts" type="button" data-seconds="3020.00" aria-label="定位原片 50:20">50:20</button> <button class="ts" type="button" data-seconds="3061.00" aria-label="定位原片 51:01">51:01</button> <button class="ts" type="button" data-seconds="3079.00" aria-label="定位原片 51:19">51:19</button></div></article>
+  </div>
+  <div class="callout"><p><strong>商品段的可执行顺序</strong>　人物遇到需要解决的具体问题 → 做给观众看 → 交代规格、到手数量、实际价格和有效权益 → 把反应或和解还给人物。直播提到的「擦功效」、原价和限额属于讲者讨论的做法。制作时以实际可证明的商品用途、有效价格和真实库存来写，避免把话术当成证据。 <button class="ts" type="button" data-seconds="2956.00" aria-label="定位原片 49:16">49:16</button> <button class="ts" type="button" data-seconds="3079.00" aria-label="定位原片 51:19">51:19</button></p></div>
+  <p class="source-notes">直播还提到短视频团队直接挂车便于标准化，短视频引流到直播也是一种路径。品牌合作可有展位费和佣金，讲者举的是佣金约 10%–20% 的观察值，合同条件和利润没在回放里展开。 <button class="ts" type="button" data-seconds="2867.00" aria-label="定位原片 47:47">47:47</button> <button class="ts" type="button" data-seconds="4190.00" aria-label="定位原片 1:09:50">1:09:50</button></p>
+</section>
+
+<section id="production" data-nav="制作流程与分镜">
+  <h2>怎么把剧本做到成片</h2>
+  <div class="figure-grid"><figure class="evidence"><a class="figure-open" href="replay-workflow-script.jpg" target="_blank" rel="noopener" aria-label="放大查看转剧本和脚本优化脑图"><img loading="lazy" decoding="async" src="replay-workflow-script.jpg" alt="转剧本和脚本优化脑图"></a><figcaption><button class="ts" type="button" data-seconds="3360.00" aria-label="定位原片 56:00">56:00</button> 转剧本和脚本优化脑图</figcaption></figure><figure class="evidence"><a class="figure-open" href="replay-workflow-shots.jpg" target="_blank" rel="noopener" aria-label="放大查看逐条调整分镜提示词"><img loading="lazy" decoding="async" src="replay-workflow-shots.jpg" alt="逐条调整分镜提示词"></a><figcaption><button class="ts" type="button" data-seconds="3420.00" aria-label="定位原片 57:00">57:00</button> 逐条调整分镜提示词</figcaption></figure><figure class="evidence"><a class="figure-open" href="replay-workflow-generation.jpg" target="_blank" rel="noopener" aria-label="放大查看生成资产、模型与单镜示例"><img loading="lazy" decoding="async" src="replay-workflow-generation.jpg" alt="生成资产、模型与单镜示例"></a><figcaption><button class="ts" type="button" data-seconds="3480.00" aria-label="定位原片 58:00">58:00</button> 生成资产、模型与单镜示例</figcaption></figure></div>
+  <div class="table-wrap"><table><thead><tr><th scope="col">流程</th><th scope="col">回放里的做法</th><th scope="col">交接交什么</th></tr></thead><tbody>
+    <tr><td>运营出任务</td><td>运营或老板自己抓选题、选品，给出对标和候选货。选题的网感和写场面的能力由不同岗位发挥。 <button class="ts" type="button" data-seconds="1581.00" aria-label="定位原片 26:21">26:21</button> <button class="ts" type="button" data-seconds="2169.00" aria-label="定位原片 36:09">36:09</button></td><td>目标人群、商品、参考片、参考段落为何有效、已核实卖点。</td></tr>
+    <tr><td>编导写剧本</td><td>先从对标视频提取动作、神情、对白和情节点，再改角色关系、扩写对话，拟多个商品进入的切口。脑图出现 Gemini、WorkBuddy、GPT，答疑另外谈到 DeepSeek 等。 <button class="ts" type="button" data-seconds="3347.00" aria-label="定位原片 55:47">55:47</button> <button class="ts" type="button" data-seconds="3376.00" aria-label="定位原片 56:16">56:16</button> <button class="ts" type="button" data-seconds="4635.00" aria-label="定位原片 1:17:15">1:17:15</button></td><td>角色意图、冲突、动作和对白、产品出现的动机与镜头、成交段和收尾。对标可用于理解结构，转录原样应有可用授权。</td></tr>
+    <tr><td>拆成分镜</td><td>脑图用 DeepSeek 示范提示词。能看清的要求包括每个镜头仅一人说话、过长对白拆分、补听者反应、增加语气与微表情、近景和中近景承载表演，并用过肩提高互动感。 <button class="ts" type="button" data-seconds="3386.00" aria-label="定位原片 56:26">56:26</button> <button class="ts" type="button" data-seconds="3420.00" aria-label="定位原片 57:00">57:00</button></td><td>镜号、角色与站位、景别、动作、视线、谁说什么、语气、听者反应、相邻镜头怎么接。80 字是画面中的长对白拆分示例。</td></tr>
+    <tr><td>准备资产</td><td>命名并建立人物形象、对应音频、场景、道具和常用物件；重要角色或道具做一致参照和三视图。口播补充实际阶段里有时只给剧本，分镜、资产由生成端自己补做。 <button class="ts" type="button" data-seconds="2353.00" aria-label="定位原片 39:13">39:13</button> <button class="ts" type="button" data-seconds="3442.00" aria-label="定位原片 57:22">57:22</button> <button class="ts" type="button" data-seconds="3480.00" aria-label="定位原片 58:00">58:00</button></td><td>每个资产有名称和版本，角色、声音、商品外观能跨镜复用。</td></tr>
+    <tr><td>生成、抽卡、筛镜</td><td>脑图列小云雀、即梦，模型写 Seedance 2.0 和 Wan 3.0。讲者认为前者接受较模糊指令时较容易出结果，后者更吃提示词、人物神态在其样本里更好。直播答疑还说素材约一半可用。 <button class="ts" type="button" data-seconds="3460.00" aria-label="定位原片 57:40">57:40</button> <button class="ts" type="button" data-seconds="3530.00" aria-label="定位原片 58:50">58:50</button> <button class="ts" type="button" data-seconds="3550.00" aria-label="定位原片 59:10">59:10</button> <button class="ts" type="button" data-seconds="4279.00" aria-label="定位原片 1:11:19">1:11:19</button></td><td>选择能接上下镜的版本，检查肢体、表情、产品包装、穿模、环境光、动作方向和声音。工具、版本和体感均为回放当时的说法。</td></tr>
+    <tr><td>剪辑并发布</td><td>画面列了素材下载、清理不合适字幕、剪映剪辑、封面制作与 AI 提醒。团队充足时抽卡、剪辑可拆岗，小团队可合并。 <button class="ts" type="button" data-seconds="2373.00" aria-label="定位原片 39:33">39:33</button> <button class="ts" type="button" data-seconds="3320.00" aria-label="定位原片 55:20">55:20</button> <button class="ts" type="button" data-seconds="1900.00" aria-label="定位原片 31:40">31:40</button></td><td>成片、封面、发布文案、平台要求的标识、对应商品链接、素材编号。剪掉生成式残字和断裂反应，留住有效的动作和产品证明。</td></tr>
+  </tbody></table></div>
+  <div class="callout"><p><strong>提示词最值得人工检查的地方</strong>　原片里的优化项目很具体：拉开说话镜头和反应镜头，限制同一镜头的发言人数，写出眼睛、嘴角、手的动作，把语气放在镜头描述里，保留前后服装、色温和动作关系。生成画质的变化要放到这些镜头要求里看。 <button class="ts" type="button" data-seconds="3420.00" aria-label="定位原片 57:00">57:00</button> <button class="ts" type="button" data-seconds="3480.00" aria-label="定位原片 58:00">58:00</button></p></div>
+</section>
+
+<section id="operations" data-nav="账号、投流与分工">
+  <h2>发布以后，怎么把数据接回来</h2>
+  <div class="card-grid">
+    <article class="card"><h3>前端 · 选题、脚本、素材</h3><p>运营或老板确认人群、选题、商品 → 编导做剧本并由负责人审 → 抽卡剪辑成片。讲者说仅内容生成岗入岗训练约一周，运营、投手、商务和编导的训练另算。</p><div class="tags"><button class="ts" type="button" data-seconds="612.00" aria-label="定位原片 10:12">10:12</button> <button class="ts" type="button" data-seconds="1464.00" aria-label="定位原片 24:24">24:24</button> <button class="ts" type="button" data-seconds="2480.00" aria-label="定位原片 41:20">41:20</button></div></article>
+    <article class="card"><h3>中端 · 分发、账号、投放</h3><p>视频号为主，也把作品发到抖音和快手。讲者口述两班运营，投流观察窗口提到 6:00、15:30、18:00、22:30；后段回顾时另提到 9 点和晚上。按团队班次理解，不当作通用发布时间。</p><div class="tags"><button class="ts" type="button" data-seconds="2393.00" aria-label="定位原片 39:53">39:53</button> <button class="ts" type="button" data-seconds="2430.00" aria-label="定位原片 40:30">40:30</button> <button class="ts" type="button" data-seconds="2526.00" aria-label="定位原片 42:06">42:06</button> <button class="ts" type="button" data-seconds="5459.00" aria-label="定位原片 1:30:59">1:30:59</button></div></article>
+    <article class="card"><h3>后端 · 链接、店铺、私域</h3><p>把商品链接、店铺和用户运营放在内容之后统一管理。讲者提到公域订单带来私域转化，团队当时还没把直播间做成主要板块。回放只讲到职责，没有展开订单转私域的细节。</p><div class="tags"><button class="ts" type="button" data-seconds="1444.00" aria-label="定位原片 24:04">24:04</button> <button class="ts" type="button" data-seconds="1498.00" aria-label="定位原片 24:58">24:58</button> <button class="ts" type="button" data-seconds="5719.00" aria-label="定位原片 1:35:19">1:35:19</button></div></article>
+    <article class="card"><h3>账号 · 流量与营销怎么混发</h3><p>脑图示例起号先发流量内容，进入变现后混发；后段给出常用配比 2∶1，并纠正不是每天发 3 条，举例一周约 3 条。给个人创作者的建议是围绕长期号磨内容，减少与团队硬拼数量。</p><div class="tags"><button class="ts" type="button" data-seconds="1900.00" aria-label="定位原片 31:40">31:40</button> <button class="ts" type="button" data-seconds="2798.00" aria-label="定位原片 46:38">46:38</button> <button class="ts" type="button" data-seconds="5604.00" aria-label="定位原片 1:33:24">1:33:24</button> <button class="ts" type="button" data-seconds="5812.00" aria-label="定位原片 1:36:52">1:36:52</button> <button class="ts" type="button" data-seconds="5903.00" aria-label="定位原片 1:38:23">1:38:23</button></div></article>
+  </div>
+  <h3 style="margin-top:19px">投放的判断顺序</h3>
+  <ol class="steps">
+    <li><strong>先看这条片有没有成交能力。</strong> 对已有自然播放、但转化人群不准的素材，讲者会试少量付费校正方向。团队口述有发出约半小时后再投的做法，观察点主要看时间。 <button class="ts" type="button" data-seconds="2543.00" aria-label="定位原片 42:23">42:23</button> <button class="ts" type="button" data-seconds="4485.00" aria-label="定位原片 1:14:45">1:14:45</button></li>
+    <li><strong>测试与放量用不同预算分配。</strong> 讲者给出的策略是小额多笔测、大额少笔放。他在 9.9 元商品的答疑中举了成交出价阶梯 61／57／53、单条预算约 300、ROI 约 1.6–1.7 的例子。不同货、履约和账户不能照搬。 <button class="ts" type="button" data-seconds="3912.00" aria-label="定位原片 1:05:12">1:05:12</button> <button class="ts" type="button" data-seconds="4245.00" aria-label="定位原片 1:10:45">1:10:45</button> <button class="ts" type="button" data-seconds="4596.00" aria-label="定位原片 1:16:36">1:16:36</button></li>
+    <li><strong>同一素材、同个时间窗看自然和付费。</strong> 原片举例总成交 1,000 元，付费消耗 100 元，付费归因成交 200 元，剩余 800 元是讲者用来估自然成交的差额。归因窗口不一致、跨素材支付和退款会使差额失真。 <button class="ts" type="button" data-seconds="4453.00" aria-label="定位原片 1:14:13">1:14:13</button></li>
+    <li><strong>放量时看实际盈亏与增量。</strong> 讲者描述会压到合理出价。用自己保本 ROI 为 2、调到约 2.5 作说明；量大的自然流接起来就关计划，没出大的自然流且仍有盈利时继续观察。回放没给出统一的起自然流播放数。 <button class="ts" type="button" data-seconds="4365.00" aria-label="定位原片 1:12:45">1:12:45</button> <button class="ts" type="button" data-seconds="4381.00" aria-label="定位原片 1:13:01">1:13:01</button> <button class="ts" type="button" data-seconds="4399.00" aria-label="定位原片 1:13:19">1:13:19</button></li>
+    <li><strong>记录授权素材的观察窗口。</strong> 尾段讲团队会给已授权素材先留一天观察自然量，次日起选择没起量的素材再投。他口述 24 小时内可授权多份属于其做法，回放没有给出平台授权条款或实际合同。 <button class="ts" type="button" data-seconds="5832.00" aria-label="定位原片 1:37:12">1:37:12</button> <button class="ts" type="button" data-seconds="5849.00" aria-label="定位原片 1:37:29">1:37:29</button> <button class="ts" type="button" data-seconds="6024.00" aria-label="定位原片 1:40:24">1:40:24</button></li>
+  </ol>
+</section>
+
+<section id="numbers" data-nav="案例数字与口径">
+  <h2>直播给出来的数字</h2>
+  <p class="section-intro">这场直播引用的是讲者自述和个别案例。样本区间、完整成本、后台原始记录和退款口径披露有限，以下按各段原有语境整理。</p>
+  <div class="table-wrap"><table><thead><tr><th scope="col">讲者提到的数字</th><th scope="col">适用上下文</th><th scope="col">回放</th></tr></thead><tbody>
+    <tr><td>约 120 万、约 40 多万</td><td>团队提到过往真人美食单素材最高销售额约 120 万，之后一轮最高约 40 多万。也提到原美食达人案例点赞和跑量下降，数据为其团队观察。</td><td><button class="ts" type="button" data-seconds="376.00" aria-label="定位原片 06:16">06:16</button> <button class="ts" type="button" data-seconds="432.00" aria-label="定位原片 07:12">07:12</button> <button class="ts" type="button" data-seconds="452.00" aria-label="定位原片 07:32">07:32</button></td></tr>
+    <tr><td>10 个新本里约 5–6 个爆</td><td>讲者描述团队用心创新并审核的新稿，爆款素材能贡献十多万到三四十万销售额，部分更高。没有给「爆」的统一阈值或样本总数。</td><td><button class="ts" type="button" data-seconds="470.00" aria-label="定位原片 07:50">07:50</button> <button class="ts" type="button" data-seconds="489.00" aria-label="定位原片 08:09">08:09</button> <button class="ts" type="button" data-seconds="954.00" aria-label="定位原片 15:54">15:54</button></td></tr>
+    <tr><td>100 万 GMV、30 万与 10 万消耗</td><td>用旧盘和新盘对比利润空间。旧例约 40 万的前置利润减 30 万投流，只余约 10 万；新例谈到更低投流消耗以及较高毛利点。两例口播混用毛利、净利词汇，后台没有展开。</td><td><button class="ts" type="button" data-seconds="508.00" aria-label="定位原片 08:28">08:28</button> <button class="ts" type="button" data-seconds="542.00" aria-label="定位原片 09:02">09:02</button> <button class="ts" type="button" data-seconds="556.00" aria-label="定位原片 09:16">09:16</button> <button class="ts" type="button" data-seconds="575.00" aria-label="定位原片 09:35">09:35</button></td></tr>
+    <tr><td>约 30%–35%</td><td>讲者说是三个月盘子的财务净利润估计，补充部分达人分账导致难精确统计。</td><td><button class="ts" type="button" data-seconds="632.00" aria-label="定位原片 10:32">10:32</button> <button class="ts" type="button" data-seconds="652.00" aria-label="定位原片 10:52">10:52</button></td></tr>
+    <tr><td>约 80%、约 50%–60%</td><td>前者系讲者说素材投流首审通过的比例；后者是他说起量后复审卡审比例。审核阶段与样本不同。</td><td><button class="ts" type="button" data-seconds="2672.00" aria-label="定位原片 44:32">44:32</button> <button class="ts" type="button" data-seconds="2692.00" aria-label="定位原片 44:52">44:52</button></td></tr>
+    <tr><td>约 5–15 分钟</td><td>团队做过的短剧素材时长范围。答疑把留存归到开头、中段疑问和商品切口。另有关于抖音 5 分钟分界及视频号投放的回放当时观察，发布前看当前后台资格。</td><td><button class="ts" type="button" data-seconds="2904.00" aria-label="定位原片 48:24">48:24</button> <button class="ts" type="button" data-seconds="3765.00" aria-label="定位原片 1:02:45">1:02:45</button> <button class="ts" type="button" data-seconds="3800.00" aria-label="定位原片 1:03:20">1:03:20</button></td></tr>
+    <tr><td>约 50% 可用</td><td>讲者答复团队生成素材里约一半不能用。镜头、模型和制作条件不同，适合用来理解预算为什么要计入抽卡。</td><td><button class="ts" type="button" data-seconds="4279.00" aria-label="定位原片 1:11:19">1:11:19</button> <button class="ts" type="button" data-seconds="4294.00" aria-label="定位原片 1:11:34">1:11:34</button></td></tr>
+    <tr><td>175 万、43 万</td><td>后段讲者口述展示一个运营的历史业绩，称约 175 万和约 43 万纯利润。未披露退款、分账与其他费用的明细。</td><td><button class="ts" type="button" data-seconds="5632.00" aria-label="定位原片 1:33:52">1:33:52</button> <button class="ts" type="button" data-seconds="5637.00" aria-label="定位原片 1:33:57">1:33:57</button></td></tr>
+  </tbody></table></div>
+  <p class="source-notes" style="margin-top:12px">其他例子：直播提到一条千万播放的挂车素材卖到 148 万 GMV，成交值为讲者口述。另有学员 500 多单、团队月投流百万元级等说法，主要用于答疑举例。 <button class="ts" type="button" data-seconds="2603.00" aria-label="定位原片 43:23">43:23</button> <button class="ts" type="button" data-seconds="3748.00" aria-label="定位原片 1:02:28">1:02:28</button> <button class="ts" type="button" data-seconds="5350.00" aria-label="定位原片 1:29:10">1:29:10</button></p>
+</section>
+
+<section id="questions" data-nav="其他问答">
+  <h2>问答里容易漏掉的细节</h2>
+  <div class="card-grid">
+    <article class="card"><h3>长一点还是短一点？</h3><p>讲者说团队两种都跑过。按冲突够不够快、每段是否留下疑问、商品在哪个节点进来来定长度。关于投放时长，他比较了两个平台当时的体验。 <button class="ts" type="button" data-seconds="2904.00" aria-label="定位原片 48:24">48:24</button> <button class="ts" type="button" data-seconds="3765.00" aria-label="定位原片 1:02:45">1:02:45</button></p></article>
+    <article class="card"><h3>一个爆款之后要不要立刻换号？</h3><p>他提醒爆量后下一条下滑很常见，建议按正常节奏观察。也分享过两个账号轮流发、老号停一段作观察的团队做法，以及营销属性过重的账号更难靠补流量稿恢复的体感。 <button class="ts" type="button" data-seconds="3175.00" aria-label="定位原片 52:55">52:55</button> <button class="ts" type="button" data-seconds="3203.00" aria-label="定位原片 53:23">53:23</button> <button class="ts" type="button" data-seconds="3255.00" aria-label="定位原片 54:15">54:15</button> <button class="ts" type="button" data-seconds="4312.00" aria-label="定位原片 1:11:52">1:11:52</button></p></article>
+    <article class="card"><h3>短视频引流和直接挂车怎么选？</h3><p>口播把前者解释为引到后面的直播或承接环节，后者在视频直接挂商品。讲者称前者也能跑，团队选择直接挂车主要因为操作更好复制。 <button class="ts" type="button" data-seconds="4190.00" aria-label="定位原片 1:09:50">1:09:50</button> <button class="ts" type="button" data-seconds="4207.00" aria-label="定位原片 1:10:07">1:10:07</button></p></article>
+    <article class="card"><h3>自然流尾段能不能再拉付费？</h3><p>答疑里建议可以测试。对于付费本来没打正但自然成交好的案例，他强调看素材状态、审核和后续是否还有增量。 <button class="ts" type="button" data-seconds="4510.00" aria-label="定位原片 1:15:10">1:15:10</button> <button class="ts" type="button" data-seconds="4562.00" aria-label="定位原片 1:16:02">1:16:02</button> <button class="ts" type="button" data-seconds="4574.00" aria-label="定位原片 1:16:14">1:16:14</button></p></article>
+    <article class="card"><h3>模型、清晰度和工具怎么定？</h3><p>讲者让大家把钱花在剧本和好镜头上。个人和团队对工具稳定性、成本和多人可用性的要求不同；团队分镜按统一方式交付，难用的镜头逐条改。 <button class="ts" type="button" data-seconds="3386.00" aria-label="定位原片 56:26">56:26</button> <button class="ts" type="button" data-seconds="3569.00" aria-label="定位原片 59:29">59:29</button> <button class="ts" type="button" data-seconds="3602.00" aria-label="定位原片 1:00:02">1:00:02</button> <button class="ts" type="button" data-seconds="4635.00" aria-label="定位原片 1:17:15">1:17:15</button></p></article>
+    <article class="card"><h3>原创形象、结尾和申诉怎么理解？</h3><p>团队使用自有形象，保存真人出镜的授权与身份证明。讲者说和解结尾和可举证的形象帮助了申诉。具体通过取决于平台通知、内容和材料。 <button class="ts" type="button" data-seconds="5076.00" aria-label="定位原片 1:24:36">1:24:36</button> <button class="ts" type="button" data-seconds="5571.00" aria-label="定位原片 1:32:51">1:32:51</button></p></article>
+  </div>
+  <details style="margin-top:14px"><summary>展开直播里的行话</summary>
+    <ul>
+      <li><strong>挂车、短挂</strong>　在短视频直接挂商品，观众从视频进入商品页。</li>
+      <li><strong>短引</strong>　用短视频把观众引进直播或后续成交环节。</li>
+      <li><strong>点转、起量、熔断</strong>　点转是讲者讨论商品点击后转化的指标，回放未展开分母。起量指素材开始较快获得曝光，熔断是讲者对计划中途被打断的说法。</li>
+      <li><strong>抽卡</strong>　同一镜头尝试多个生成版本，从中挑可用的一条。用可用镜数和尝试成本一起评价。</li>
+      <li><strong>自然量、付费量、保本 ROI</strong>　看自然分发与广告投放分别带来的成交。保本 ROI 需要用自己的商品结算和实际成本倒算。</li>
+    </ul>
+  </details>
+</section>
+
+<section id="checklist" data-nav="一条素材的复盘表">
+  <h2>把这场直播用到下一条片</h2>
+  <p class="section-intro">按直播的方法整理的一张工作表，可直接用于过稿、交接和复盘。</p>
+  <div class="table-wrap"><table><thead><tr><th scope="col">什么时候</th><th scope="col">填什么</th><th scope="col">判断什么</th></tr></thead><tbody>
+    <tr><td>选题前</td><td>目标人群、产品及真实规格、对标片、开头冲突、可复用的产品演示方式。</td><td>候选故事吸引来的人，会不会需要这个东西？</td></tr>
+    <tr><td>过稿时</td><td>谁想改变什么；矛盾变大的一拍；产品第一次出现的动作与理由；哪一幕表现效果；价格、数量、权益；结尾人物的行为变化。</td><td>人物为何在这个时点用商品？成交段过后，观众还能看到前面冲突的结果吗？</td></tr>
+    <tr><td>生成、剪辑</td><td>人物、声音、道具和包装参考图；镜号、说话人、反应镜头、音色和空间；重抽次数、可用镜数、总花费。</td><td>角色、道具和朝向是否连贯？观众能否认清商品怎么用、到手多少？</td></tr>
+    <tr><td>小额测试</td><td>素材编号、剧情与商品变量、价格权益、首审状态、自然与付费消耗、商品点击、付费归因成交。</td><td>人没留下、没点商品、点了没买、或买后退款，瓶颈分别出在哪里？</td></tr>
+    <tr><td>放量复盘</td><td>总支付、退款、履约和人力成本、投流消耗、付费归因成交、同窗自然成交估计、复审或停投节点。</td><td>下一条要改题材、改商品切口、换货、调投流，还是补拍证明镜头？一次优先改最可疑的环节。</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="transcript" aria-labelledby="transcript-title">
+<h2 id="transcript-title">按章节看转录</h2>
+<p class="section-intro">点一个主题即可展开对应口播。转录来自语音识别，专有名词和数字以原片为准。</p>
+<nav id="transcript-chapters" class="transcript-chapters" aria-label="转录主题"></nav>
+<details class="transcript-search"><summary>按关键词筛选</summary><div class="transcript-tools"><label for="search-input">在全文中查找</label><input id="search-input" type="search" placeholder="例如：选品、反转、链接"></div></details>
+<p id="search-count" class="transcript-count" aria-live="polite"></p>
+<ul class="transcript" id="transcript-rows"><li><div><button class="ts" type="button" data-seconds="1.02" aria-label="定位原片 00:01">00:01</button></div><span>不知道前面如何没事不用回答啊不用回答我到时候我自己看屏幕就行嗯来挺快啊 OK 没问题把前面调调一下白板吧点那个白板就行嗯</span></li>
+<li><div><button class="ts" type="button" data-seconds="20.72" aria-label="定位原片 00:20">00:20</button></div><span>HELLO 大家晚上好很久没见了你们应该看我应该有两个两个月的时间我们有直播过了最近还顺利吗做电商在挣钱的扣一啊不挣钱的扣二看一下现在的大家的整体情况</span></li>
+<li><div><button class="ts" type="button" data-seconds="42.26" aria-label="定位原片 00:42">00:42</button></div><span>这么挣钱清家老饭这么挣钱赚点生活费是吧嗯相大家应该近期也刷到过我们的</span></li>
+<li><div><button class="ts" type="button" data-seconds="57.16" aria-label="定位原片 00:57">00:57</button></div><span>比较多的一些 AI 的这个带货的案例吧然后其实近段时间一直在外面出差然后也没有时间去跟大家去分享啥的所以我跟运营讲说咱们都是老伙计老战友了是吧</span></li>
+<li><div><button class="ts" type="button" data-seconds="72.96" aria-label="定位原片 01:12">01:12</button></div><span>那我们在赚钱的同时能不能说给他们分享一些比较有用的这个技巧啊帮助他们去给他们一些这个建议和方向啊可能会更好一些啊所以让我们的这个商务专员给大家组织了这样的一场直播活动</span></li>
+<li><div><button class="ts" type="button" data-seconds="91.12" aria-label="定位原片 01:31">01:31</button></div><span>那我还是介绍一下自己近期吧其实大家算得上是看着我们清常社一路走到今天呢我们做的并不算太大但是很多呃针对于视频号板块吧我们的这个信息面还是蛮广的</span></li>
+<li><div><button class="ts" type="button" data-seconds="107.74" aria-label="定位原片 01:47">01:47</button></div><span>包括我们这一栋楼我是从二四年搬到这里来的那上下呢一共有啊一共有八家公司我们成立了一个相当于是小范围的视频号协会然会互通这个信息都有无啊包括不限于这个呃频号的带货</span></li>
+<li><div><button class="ts" type="button" data-seconds="125.77" aria-label="定位原片 02:05">02:05</button></div><span>啊以及视频号的 AI 的漫句啊一些所有的信息都会去拿出来交流也知道他们实际运营的这个盈利和亏损的情况啊所以还是拎出来跟大家分享一下嗯</span></li>
+<li><div><button class="ts" type="button" data-seconds="141.21" aria-label="定位原片 02:21">02:21</button></div><span>嗯然后还是介绍一下近期吧你们最近应该也刷到过我们很多的这个 AI 带货的这个爆款案例啊我们这个爆款案例呢就是我们现在在主要做的东西</span></li>
+<li><div><button class="ts" type="button" data-seconds="156.37" aria-label="定位原片 02:36">02:36</button></div><span>那了解我的或者知道我的都应该知道我们之前主要我要短视频挂车在做啊短视频挂车是做的那种硬光的混剪的啊我们俗称图文挂车嘛现在还有没有在做这个图文挂车的有没有做在这个短视频混剪挂车的有的话扣个小一我看一下</span></li>
+<li><div><button class="ts" type="button" data-seconds="185.55" aria-label="定位原片 03:05">03:05</button></div><span>还有在做德见我知道林飞也在做林飞你之前你之前是做短视频巴车的是吧 LANK嗯 OK</span></li>
+<li><div><button class="ts" type="button" data-seconds="196.37" aria-label="定位原片 03:16">03:16</button></div><span>其实视频号这一波短视频挂车吧之前打这种混检的人是最早一波真正真正意上吃刀肉的人我建过最牛逼的团队一个月的话应该是五千万上下吧纯短视频挂车然后团队的话是一百六十多号人</span></li>
+<li><div><button class="ts" type="button" data-seconds="212.39" aria-label="定位原片 03:32">03:32</button></div><span>啊但是在二五年呢其实我们这我刚才跟大家介绍过嘛在我们这一栋楼啊你明明有一些人也来过我们公司是吧来过我们公司的可以扣个六啊我看一下有多少人来过来过我们公司应该都知道就是我们这边的话你像来我们公司我们这公司这一层整整成一百六十八号人全部都是干短型挂车的</span></li>
+<li><div><button class="ts" type="button" data-seconds="232.62" aria-label="定位原片 03:52">03:52</button></div><span>但是在二五年二五年其实受到了非常大的打击啊什么打击的平台你们应该也知道啊这个高一价违规啊以及这个产品品控啊变得更加严格了啊还有就是乱七八糟的各种问题吧</span></li>
+<li><div><button class="ts" type="button" data-seconds="249.36" aria-label="定位原片 04:09">04:09</button></div><span>它的产生导致了就是我们其实是入不敷出的一个状态所以在今年呢啊大部分的这个玩家都已经砍掉了啊就我们现在这一只小组还在继续玩着但是在今年的这个六月份吧我也全面是把这个短视频挂车的</span></li>
+<li><div><button class="ts" type="button" data-seconds="269.26" aria-label="定位原片 04:29">04:29</button></div><span>纯混检的业务全部看掉了为什么因为不挣钱啊不挣钱所有的项目都有风口有周期啊但是与此同时呢大家在近一段时间就会刷到我们团队很多的这个 A I 带货的内容那主要呢是以食品为主</span></li>
+<li><div><button class="ts" type="button" data-seconds="284.57" aria-label="定位原片 04:44">04:44</button></div><span>啊那我在这里呢就酝酿了这么久看到直播间有一百人在线了还是跟大家讲一下啊就是我们近期的这个团队作业的方式以及我们产出的数据之前的话我们看短视频挂车的毛利可能是在百分之十多个点那扣除掉我们的人力物料损耗</span></li>
+<li><div><button class="ts" type="button" data-seconds="305.01" aria-label="定位原片 05:05">05:05</button></div><span>啊说的一切之后他尽力点可能百分之三到百分六五啊越等于不挣钱啊那现在我们做这个短距挂车啊我们叫他 A I P 带货啊这个盘子呢我们是从其实在九月份在八月八月中旬以前</span></li>
+<li><div><button class="ts" type="button" data-seconds="322.24" aria-label="定位原片 05:22">05:22</button></div><span>不重要眼睛就是这个毛细血管破裂了八月中旬以前我们的这个短期带货其实没有赚到什么太多的利润但是八月中旬就八月下旬的时候我们是开开始真正意义上的爆发那时候是真正意义上看到了一个点就是 AI 内容有红利</span></li>
+<li><div><button class="ts" type="button" data-seconds="340.41" aria-label="定位原片 05:40">05:40</button></div><span>啊我相信直播间应该也有做这个美食的有没有做美食的做美食赛道的可以扣个一啊做美食的应该都知道我们这个内容形式也发生过很多的转变从最开始是做这个周拍嘛</span></li>
+<li><div><button class="ts" type="button" data-seconds="357.20" aria-label="定位原片 05:57">05:57</button></div><span>所就把这个摄像头做拍然后做拍的流量慢慢稀释之后就有一部分人开始了这个真人出镜作拍啊建立起这种相对而言有一定性门槛的这种内容属性那真人出镜作拍了这一轮内容形式之后呢啊有没有新的这个呃爆款内容的出现</span></li>
+<li><div><button class="ts" type="button" data-seconds="376.86" aria-label="定位原片 06:16">06:16</button></div><span>啊我觉得是非常少的因为我们带头了很多很多的美食赛道的达人我们基本上是以食品赛道为主他们报量可能在去年还是比较多但是在今年的话寥遥无几啊可能相较于去年的话调量可能掉个百分之四十到百分之五十</span></li>
+<li><div><button class="ts" type="button" data-seconds="394.27" aria-label="定位原片 06:34">06:34</button></div><span>那流量肯定是此消彼长更何况视频号它是一个增量市场虽然说尽量的人比较多啊但是我觉得也不至于到这种状态就研究它的内容的去处啊内容很多流量你像我们去年可能做这种美食赛的啊它平均播放而不是不受平均播放嘛看最直观的数据</span></li>
+<li><div><button class="ts" type="button" data-seconds="413.77" aria-label="定位原片 06:53">06:53</button></div><span>他平均的这个点赞量可能都是呃一千两千的那到今年都变成了啊几十啊一百多两百多这种那数据调量的核心啊我觉得就是有新的内容形式的出现啊才会抢占原有的内容形式的市场</span></li>
+<li><div><button class="ts" type="button" data-seconds="432.13" aria-label="定位原片 07:12">07:12</button></div><span>没个双眼皮就纯粹的没睡好然后长胖了嗯所以就把目光投向了这个 AI 的短剧的内容和视频装作嗯像我们之前打这个半原创也不叫半原创吧就是真人出镜的这种美食的内容它最高的素材单素材的销售额</span></li>
+<li><div><button class="ts" type="button" data-seconds="452.91" aria-label="定位原片 07:32">07:32</button></div><span>可能在一百二十万上下啊但是在今年的话它出现的这种大爆款的概率非常小我们目前预计我们的单素材今年啊从开年到现在真人出镜的这种单素材它的这个数据最高的也就才四十多万</span></li>
+<li><div><button class="ts" type="button" data-seconds="470.76" aria-label="定位原片 07:50">07:50</button></div><span>啊而且他概率非常低一年的话也就出一两次吧而我们达人其实还蛮多的但打出来数据都不高然后开始看我们自己的 AI 内容素材那我们可能自己研制的这个爆款的剧本拿出来做一条新的内容那爆率能够做到十爆五六</span></li>
+<li><div><button class="ts" type="button" data-seconds="489.32" aria-label="定位原片 08:09">08:09</button></div><span>然十个新的本子能够报五六个呃五六个爆款剧本而这五六个新的爆款的本子他能贡献多少销售额呢啊最少的话也是十多万往高的话能够跑到三十多四十多万甚至于五五十六十的也有啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="508.01" aria-label="定位原片 08:28">08:28</button></div><span>所以我想表达其实是什么呢就是第一个上限更高的肯定是新的内容形式其次第二个点其实我跟大家讲的这些数据都是比较浅显为什么呢只能看到销售额的数据并不能了解到他实际的他的成交的数据举个例子我可能</span></li>
+<li><div><button class="ts" type="button" data-seconds="524.03" aria-label="定位原片 08:44">08:44</button></div><span>我卖个一百万但是我要花多少钱投流我可能要花五十万的头流你像这种那就是一点九二的 R Y 那你像这种他就二点二八的 R Y 他 R Y 都不一样是吧甚至于你也有那种我从来不投流我就纯自然流去打的有没有也有</span></li>
+<li><div><button class="ts" type="button" data-seconds="542.18" aria-label="定位原片 09:02">09:02</button></div><span>啊所以我接下来给大家讲的一个关键词就是嗯叫什么词叫付费商品啊你像我们之前打一个一百万的销售额我们肯定要投最少最少三十万打底</span></li>
+<li><div><button class="ts" type="button" data-seconds="556.91" aria-label="定位原片 09:16">09:16</button></div><span>那我们整体的利润一百万的销售额他可能利润的话四十万左右减去三十万我们净利润才只有也不叫净利润叫毛利率毛利润才只有百分之十啊十个点也就十万的销售额嘛啊十十万的毛利点嘛但我们现在可能干个一百万的销售额它有这个</span></li>
+<li><div><button class="ts" type="button" data-seconds="575.54" aria-label="定位原片 09:35">09:35</button></div><span>开头流嗯可能就花十万然后我们剩下的三十的呃三三三十到四十的区间都是我们的毛利点位啊所以我这是讲第二个点叫什么利润空间我觉得核心吧因为我们之前追求更多是更高的销售额拿出去装地嘛但现在追求更多是我们的利润率啊从利润率的角度来看</span></li>
+<li><div><button class="ts" type="button" data-seconds="597.11" aria-label="定位原片 09:57">09:57</button></div><span>我们这这个做的这个 AI 短句它有非常大的这样的一个留用空间但有些人还会问我先把这个点补充完啊因为我们今天的核心呢我准备了我们公司内部的工作流跟大家做一些干货的分享但是你也也不要期待的就是你听完</span></li>
+<li><div><button class="ts" type="button" data-seconds="612.39" aria-label="定位原片 10:12">10:12</button></div><span>我今天跟你们讲的这些东西你能够学会一整套流程不可能啊我们正常人员入港我们培养一个人要多长时间一一周一周的内容的生成的时间那还不包含运营还不包含头流还不包含商务体系还不包含剧本编导</span></li>
+<li><div><button class="ts" type="button" data-seconds="632.18" aria-label="定位原片 10:32">10:32</button></div><span>啊所以也不要想着一蹴而就我只是跟他简单讲一下我们现在的这个整体的市场情况那我们这三个月的时间差不多是做了七百个的样子然后整体计算了一下我们财务我们刚搬了一个新的场地嘛财务跟我算了一下整体的净利润差不多是百分之三十到百分之三十五之间</span></li>
+<li><div><button class="ts" type="button" data-seconds="652.31" aria-label="定位原片 10:52">10:52</button></div><span>啊具体的数据没办法统计是因为我们有一些达人会做这种分账的处理给他们分百之五的节末V或者是百净利了百分之十然后嗯所以我能我是非常看好这个点位的因为它利润空间你现在国内市场你能够找个百分之三十的毛利的项目</span></li>
+<li><div><button class="ts" type="button" data-seconds="669.43" aria-label="定位原片 11:09">11:09</button></div><span>我觉得非常像真的非常像因为我们即使是拿百分之十到百分之二十的毛利的空间我们也干了两年多的时间搞视频挂车最近刚发的会员资料发的你面有涵盖吗涵盖了一部分的内容我们具体的问题我们待会再聊好吧我现在跟他讲完讲完我们的这个</span></li>
+<li><div><button class="ts" type="button" data-seconds="688.91" aria-label="定位原片 11:28">11:28</button></div><span>整体的情况再跟大家去啊讲几个其他东西嗯 OK 嗯这是我们近期的这个数据情况然后其次再跟大家讲一个点就是我们也有想过就是一劳永逸啊就是我们现在干的这个内容他有数据的情况下我们一直去二创</span></li>
+<li><div><button class="ts" type="button" data-seconds="708.03" aria-label="定位原片 11:48">11:48</button></div><span>一直拉我们之前爆款去打我们也试过很多包括我们自己报的这个后妈的本子保姆的本子大学生本子拿出去重新打但是你会发现他的暴率会变得很低变得很低实打实的不论是暴力还是违规问题啊暴率会变得更低违规率会变得更高</span></li>
+<li><div><button class="ts" type="button" data-seconds="725.93" aria-label="定位原片 12:05">12:05</button></div><span>所以这个项目驱动项目的核心从最开始运营六月份到现在是吧差不多是半年的时间了整体看下来的话它核心就一个点就是你要有极强的内容运营能力你要有这个编导的呃编剧的潜置啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="742.82" aria-label="定位原片 12:22">12:22</button></div><span>我待会会给大家看一下我们最早的一个剧本我们是怎么做的因为我们最开始的话我就想着所有的事情简单粗暴去干所以我交了编导交了内容生成然后让这个编导去做完剧本之后给内容生成去生成内容但是生成完的内容就跟我之前给大家开心啊会讲的一模一样我们流量非常爆</span></li>
+<li><div><button class="ts" type="button" data-seconds="763.98" aria-label="定位原片 12:43">12:43</button></div><span>嗯五十万的一百万了二百万的报款都有但是呢它转化率真的非常非常差啊我们最最极端的一个案例就是我们五十万的挂车的素材就除了五单还退了三单啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="779.07" aria-label="定位原片 12:59">12:59</button></div><span>这就是因为懂内容的人他能搞流量但他不一定能够搞懂转化从那个事情出现之后呢我就开始去想我们应该怎样去提高我们的转化啊流量能搞那我们转化应该怎么去搞所以我们的这个内容后续啊我们的爆款的生产是由我自己亲子来的</span></li>
+<li><div><button class="ts" type="button" data-seconds="797.67" aria-label="定位原片 13:17">13:17</button></div><span>也就我会去设计我们的内容体系设计我们的转化体系然后才拿到我们今天这个结果然后其次嗯我们这个项目需要什么样的内容我是给大家转备整个流程不要着急啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="812.56" aria-label="定位原片 13:32">13:32</button></div><span>准备了一二三四五六个点会给大家讲讲完全嘛就不一定你能够学得会但是整个认知框架包括你的选择啊会有比较好的这个参考标准吧然后第二个就是我们这个项目如果要做应该怎样去做</span></li>
+<li><div><button class="ts" type="button" data-seconds="829.39" aria-label="定位原片 13:49">13:49</button></div><span>如果你是抱着这个二创的心态然后抱着这个好平台扬望的心态然后去做这个事我建议不要去做因为我身边有太多的人因为看到我们的数据案例然后来找到我然后我们能不能用你们的脚本或者是怎样怎样怎样然后去搞</span></li>
+<li><div><button class="ts" type="button" data-seconds="846.47" aria-label="定位原片 14:06">14:06</button></div><span>但是呢通过后来都没有水花没有水花啊你像乐仔说重点还是剧本没错啊重点还是剧本没有水花的核心原因是什么第一个你拼内容你拼不过人家第二个你拼创新你也拼不过人家第三个</span></li>
+<li><div><button class="ts" type="button" data-seconds="863.57" aria-label="定位原片 14:23">14:23</button></div><span>你拼运营你也拼过人家那你三个点位你都拼不过人家的情况下你凭什么能来到结果凭什么所以如果说一个人是抱着这种</span></li>
+<li><div><button class="ts" type="button" data-seconds="880.27" aria-label="定位原片 14:40">14:40</button></div><span>嗯看短期项目的心态去做这个事的话我建议就不要动手了因为做这个东西它其实门槛还是蛮高的所以我们短期来看你要做一个剧很简单你要做一个内容也很简单也不要花多少成本但是你如果放长把把把目光放长远一点</span></li>
+<li><div><button class="ts" type="button" data-seconds="899.08" aria-label="定位原片 14:59">14:59</button></div><span>你能够坚持得住就是你一个月不出任何数据吗能不能坚持得住你坚持不住你 HOLD 不住的为什么一条素材成本我算少一点好吧我算少一点可能是在一百五左右我算少一点一百五左右反你算再少一点算一百块钱好不好</span></li>
+<li><div><button class="ts" type="button" data-seconds="917.32" aria-label="定位原片 15:17">15:17</button></div><span>一百块钱那你人工要不要钱人工要不要钱那你做一部剧的话你还还要不要搞剧本也要搞剧本你要搞分期提制时你还要搞抽卡你还要搞剪辑还要搞发布还要搞头流运作整体的体系包含在一块的话其他运作压力还是蛮大的</span></li>
+<li><div><button class="ts" type="button" data-seconds="937.09" aria-label="定位原片 15:37">15:37</button></div><span>啊那你顶到最后你会发现你即使一天生产一条内容一个月三千块钱的利用生成本要是吧然后其实你如果想让他节奏生生产效率更快你还得招员工嗯所以我们抱着短期的目光去看待这个项目</span></li>
+<li><div><button class="ts" type="button" data-seconds="954.56" aria-label="定位原片 15:54">15:54</button></div><span>就不大应该未来的话就是我们自己而言我们现在就实打实的讲我们自己开创的剧本十个一定能爆五六个就用心去做的用心去改写的十个一定能报五六个</span></li>
+<li><div><button class="ts" type="button" data-seconds="969.55" aria-label="定位原片 16:09">16:09</button></div><span>嗯因为我是总编嘛就他们所有的剧本搞上来都是由我这边去审核批改然后给到他们啊最起码不会去亏钱那未来意期就是你们真正意义上想做这个项目的</span></li>
+<li><div><button class="ts" type="button" data-seconds="986.62" aria-label="定位原片 16:26">16:26</button></div><span>那就准备好就是我们奔着长线去干因为现在你想做一部剧想二创他的成本太低了所以你面临的对手是什么一千个一万个我算了总总总体的职子有十万个人在做这个项目那他有九万个人是二创的</span></li>
+<li><div><button class="ts" type="button" data-seconds="1006.50" aria-label="定位原片 16:46">16:46</button></div><span>只有一万个人他自己去专心做生成专心做内容然后用心做优质内容的那你如果说做这种二创的内容做这种呃简单复制的内容那你的竞争就非压力非常大</span></li>
+<li><div><button class="ts" type="button" data-seconds="1023.02" aria-label="定位原片 17:03">17:03</button></div><span>但你如果是做的这种优质的原创内容那你的竞争压力相对而言是没那么大啊是没那么大你能够有更好的爆率和更高的天花板你像我们抄的因为违规问题因为这个同质化问题</span></li>
+<li><div><button class="ts" type="button" data-seconds="1039.88" aria-label="定位原片 17:19">17:19</button></div><span>他上限就在哪里是吧你们一个素材人出个出个一万还钱两万块钱你们开心得要死对我们来说那都是垃圾素材我不是说一万块两万块钱我看不上而是嗯内容你做的优质做的原创的内容它上限就是会很高他能够跑二十多万三十多万啊甚至四十万五十万</span></li>
+<li><div><button class="ts" type="button" data-seconds="1057.82" aria-label="定位原片 17:37">17:37</button></div><span>啊这种数据是很简单就不来嗯所以说还是为了漫话认真的真正意义想想嘛这个项目当项目干了我们责无旁待我们得就是亲自下场</span></li>
+<li><div><button class="ts" type="button" data-seconds="1074.33" aria-label="定位原片 17:54">17:54</button></div><span>然后去看琢磨内容啊琢磨我们商品的转化啊这内容把它编导好而不是我简单的去复制我不知道我表达清楚了没有只是给大家一个参考和建议方向因为我我见见了很多人然后也带了一些学员</span></li>
+<li><div><button class="ts" type="button" data-seconds="1092.46" aria-label="定位原片 18:12">18:12</button></div><span>后我们身边有很多团队他们很多都是半途而废的就干一干一下就不干了干一下就不干了我我我我想表达是你真正意义想把这个事当个事干你可能你花花他妈十天做一个本子花他妈十天做一个内容</span></li>
+<li><div><button class="ts" type="button" data-seconds="1109.01" aria-label="定位原片 18:29">18:29</button></div><span>那这十天做了一个内容就已经能够给你贡献三到五个月的这样的一个生成资金了不知道能不能理解因为良币会驱逐劣饼当这个项目已经没有太多门槛的时候我们应该想的是如何把内容质量</span></li>
+<li><div><button class="ts" type="button" data-seconds="1128.18" aria-label="定位原片 18:48">18:48</button></div><span>和运营质量把它拉齐拉高拉高和同行的差距你如果是路制一百米我们不用领先同行多少领先三到五名就够用了</span></li>
+<li><div><button class="ts" type="button" data-seconds="1145.21" aria-label="定位原片 19:05">19:05</button></div><span>OK 嗯然后的话再者就是我们今天的核心命题我会跟大家拆解就是我们项目运营嗯我们到底应该怎样去做怎么样去选一个合适的赛道怎么样去做一个优质的剧本</span></li>
+<li><div><button class="ts" type="button" data-seconds="1160.73" aria-label="定位原片 19:20">19:20</button></div><span>怎么样去做我们优质的内容以及我们的账号运营和头流嗯这些的话在接下来的内容我会跟大家讲细嗯内容往也是平台需要的对托尼讲到这个点了我再给大家多多做一个补充什么补充</span></li>
+<li><div><button class="ts" type="button" data-seconds="1176.92" aria-label="定位原片 19:36">19:36</button></div><span>就实到现在为止我干视频号已经快四年的时间了我没有经历过其他平台的生态但视频号我算是有一些自己简单的理解我认为所有的合作关系所有的关系</span></li>
+<li><div><button class="ts" type="button" data-seconds="1193.10" aria-label="定位原片 19:53">19:53</button></div><span>都是靠这种互相成就来支撑的就要考虑别人需要什么别人需要什么然后我们需要什么就好比我跟你合作你们为什么要看我直播我能够给你什么那你能够给我什么</span></li>
+<li><div><button class="ts" type="button" data-seconds="1207.82" aria-label="定位原片 20:07">20:07</button></div><span>那我站在你们的角度思看那老范这一场直播能不能给我提供一些呃更好的建议更好的方向和更好的运营模式那站在我的角度我想他妈的我搞一场直播能不能增大一些我们天下式的影响力</span></li>
+<li><div><button class="ts" type="button" data-seconds="1223.07" aria-label="定位原片 20:23">20:23</button></div><span>能不能给我们新进一些会员和学员诶能不能嗯加深一下你我的粘性就是我们是作为一个合作的关系我开了这样一场直播那我们在平台上做事也是一样的视频号开了这样的一个平台开了这样的一个内容生态那其他平台也是一样开了一个这样的平台开了一个这样的内容生态</span></li>
+<li><div><button class="ts" type="button" data-seconds="1243.26" aria-label="定位原片 20:43">20:43</button></div><span>那我们得思考人家要什么然后我们要什么人家要什么我们给什么我们要什么人家自然也会给我们那发展到今天你像平台无非打击几个东西第一个内容同质化是不是打击混节叫什么也是内容同质化啊营销属性过重是吧哪为打击层么</span></li>
+<li><div><button class="ts" type="button" data-seconds="1263.79" aria-label="定位原片 21:03">21:03</button></div><span>打进产品品质过低掉链接回规啊还会打击什么还会打击什么告诉我乱七八糟的打击其实五花八门的都有那平台不要我们干的事你会完先就是</span></li>
+<li><div><button class="ts" type="button" data-seconds="1278.71" aria-label="定位原片 21:18">21:18</button></div><span>嗯人间正道是沧桑吧但是人间正道是沧桑说其实是说给那种就不懂得变通的人来说的实啊实的那平台要什么平台要更高的日活要更多的商业习惯的消费用户</span></li>
+<li><div><button class="ts" type="button" data-seconds="1294.93" aria-label="定位原片 21:34">21:34</button></div><span>要要什么还要有商业化的数据啊你要给他花钱很多人其实都非常抗拒给平台投流这件事无可厚悔你看哪个平台不需要投流啊淘宝最早的直通车啊抖音的青川是吧小红说的聚光</span></li>
+<li><div><button class="ts" type="button" data-seconds="1312.87" aria-label="定位原片 21:52">21:52</button></div><span>哪个平台不需要投流都他妈要投流你不投流就不满足于增大你的运行效率的一个基本概念啊所以在接下来待会我也会跟大家讲到这个头流作业刚才为什么要讲到这个点呢我觉得就是大家做事的时候其实可以思考一个东西我不是在教大家做事而是享受一下我自己的思维</span></li>
+<li><div><button class="ts" type="button" data-seconds="1334.21" aria-label="定位原片 22:14">22:14</button></div><span>我觉得我会思考就别人要什么别人要什么嗯呃我这七天投了两万多个人创作者所着如果你有点吹了我记得你一天消耗二十多万呢 OK 嗯那我们现在整体投产大概是多少</span></li>
+<li><div><button class="ts" type="button" data-seconds="1354.02" aria-label="定位原片 22:34">22:34</button></div><span>我们现在整体投产的话大概一比一比五到六百啊也就是说我们现在像我们今天投流消耗差不多一万五千多一万五千多加啊差不多是两万两万五千多两万五千多那我们的整体的成交数据差不多十多万啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="1373.96" aria-label="定位原片 22:53">22:53</button></div><span>OK 我讲到这里然后接下来就是跟大家讲一个核心就是我们拆解上的啊跟大家写了一个点一个一个跟大家讲完所以不用着急啊最后我会留出时间跟大家解答一下就是我们近期会遇到的一些违规的问题和风控的问题以及一些平台调论的问题</span></li>
+<li><div><button class="ts" type="button" data-seconds="1391.89" aria-label="定位原片 23:11">23:11</button></div><span>然后接下来是讲我们这个时尚运营体系以及我们团队管理过奖嗯那所有东西都必须要有思位老虎</span></li>
+<li><div><button class="ts" type="button" data-seconds="1410.91" aria-label="定位原片 23:30">23:30</button></div><span>啊这个是我们的一些剧本待会有给大家可以给大家拆解一下然后公司账号行标啊这是我们的执行方案账号报品库啊对思维导图</span></li>
+<li><div><button class="ts" type="button" data-seconds="1430.87" aria-label="定位原片 23:50">23:50</button></div><span>嗯</span></li>
+<li><div><button class="ts" type="button" data-seconds="1444.97" aria-label="定位原片 24:04">24:04</button></div><span>嗯这个其实不用跟大家讲就是我们其实一直在做的不仅仅是公寓还有私域啊可我们公寓卖的订单很会导流导到我们的私域然后做我们的私域的这个用户的转化然后法就是我们的方式方法我们现在就做短视频挂车嘛本质上就我们的产品结合我们的内容把我们的产品卖出去</span></li>
+<li><div><button class="ts" type="button" data-seconds="1464.15" aria-label="定位原片 24:24">24:24</button></div><span>主要围绕短视频挖车去做的下面工能直播间现目前线阶段还没有做是用文品牌还没有落下来呃然后我们接下来会围绕着一个点去给大家做分析就讲到我们的数啊数的话分为三个点位一个是前端一个中端一个后端前端是围绕内容创作去做的选题脚本素材啊也就内容生成</span></li>
+<li><div><button class="ts" type="button" data-seconds="1483.57" aria-label="定位原片 24:43">24:43</button></div><span>中单围绕我们流量运营去做的账号运营内容分发啊以及整体的操作的节奏然后头流是如何放大商品链接应该怎样去啊弄会比较稳定以及我们的获客链接这是主要讲到私域的这个板块</span></li>
+<li><div><button class="ts" type="button" data-seconds="1498.84" aria-label="定位原片 24:58">24:58</button></div><span>然后后端就会维系我们一整套链路的标准啊那店铺运营管理我们商我们商品链接的运营管理嘛私运营管理你们没有接触后端的其实不用去了解 OK 那气的话就是公司的管理战略啊我们有我们的</span></li>
+<li><div><button class="ts" type="button" data-seconds="1514.46" aria-label="定位原片 25:14">25:14</button></div><span>啊四五工作流只发不强激励制度只讲不发啊只是困难的是则简难的事 P DC 付败迭代计划执行复办总结资源的软硬件这些东西跟我们的主题今天不会啊太过掺和然后这是我们的项目部的</span></li>
+<li><div><button class="ts" type="button" data-seconds="1531.48" aria-label="定位原片 25:31">25:31</button></div><span>一整个内容体系今天给大家简单去拆解一下我们拆解内容的呃之前呢啊我先跟大家讲了一下我们的这个整体的啊运营节奏讲完运营节奏再讲我们的内容 OK K嗯</span></li>
+<li><div><button class="ts" type="button" data-seconds="1548.83" aria-label="定位原片 25:48">25:48</button></div><span>一整个项目应该怎样去运营所有人我建议啊就是你们在做的时候建议也跟我们一样我们下面会把我们的每个部门都做一套这个标准化运营的思维导图那你有这个套标准你就可以知道就是我们是哪个环节因为哪个人出了哪些问题</span></li>
+<li><div><button class="ts" type="button" data-seconds="1567.02" aria-label="定位原片 26:07">26:07</button></div><span>那我接下来会把我们这个整个内容的运营体系和我们要操作的流程以及我们公司的这个职能分工和管理会跟大家讲透首先最开始是什么是前端的选品和脚本</span></li>
+<li><div><button class="ts" type="button" data-seconds="1581.51" aria-label="定位原片 26:21">26:21</button></div><span>而这个选品和脚本呢嗯不要别人去干就老板亲自去干或者公司的运营去干因为只有公司的运营对流量是最敏感的只有公司的运营对产品是最敏感所以你要有了这两个核心你要知道自己要打什么品要知道自己要用什么样的题材啊你才能够什么</span></li>
+<li><div><button class="ts" type="button" data-seconds="1601.17" aria-label="定位原片 26:41">26:41</button></div><span>才能够告诉下面的编导我们要做什么样的内容那我现在就两种方式一种呢是爆款选题啊爆款选题从哪里来我们会用到呃几个平台分别是我们的视频号延生嗯</span></li>
+<li><div><button class="ts" type="button" data-seconds="1617.82" aria-label="定位原片 26:57">26:57</button></div><span>视频好我直接用英文代替吧然后其次会用到哦我们的隔壁平台啊嗯然后还会用到什么红果嗯有没有刷红果的刷红果的扣个一我看一下</span></li>
+<li><div><button class="ts" type="button" data-seconds="1635.61" aria-label="定位原片 27:15">27:15</button></div><span>啊自己刷红果不论是兴趣也好还是说去红果找选题也好我跟大家讲红果其实我们非常非常低估了它的内容的爆爆发力非常低估啊因为本质上红果是靠什么驱动呢啊它靠的是流量驱动靠的是内容驱动所以我们在他的这个基础上面去选题</span></li>
+<li><div><button class="ts" type="button" data-seconds="1655.46" aria-label="定位原片 27:35">27:35</button></div><span>它的内容方向不会出错它的流量反馈不会出错嗯而抖音和视频号它的挂车素材是靠双双模型驱动的靠什么双模型分别是呃内容数据</span></li>
+<li><div><button class="ts" type="button" data-seconds="1672.40" aria-label="定位原片 27:52">27:52</button></div><span>和这个叫什么转化数据双模型驱动的所以我们现在凡是这个自创的内容</span></li>
+<li><div><button class="ts" type="button" data-seconds="1686.27" aria-label="定位原片 28:06">28:06</button></div><span>啊看得清吗看得清呢扣L个看得清我我不知道这个字体放放到直播间会不会模糊我们自创的凡是自创的内容我都是根据这个来啊根据红果来啊凡是这种爆款的我都根据视频号和抖音两个平台的</span></li>
+<li><div><button class="ts" type="button" data-seconds="1704.07" aria-label="定位原片 28:24">28:24</button></div><span>内用数据去选了哦那现在就分为两个题材一个的话是爆款的选题还有一个是自创自创的话我跟大刚才跟大家讲过了我们会用到呃红果啊也会用到这个视频号有一些原声短剧他们做的比较好的爆款选题可以拉出来类似于一些寻亲的</span></li>
+<li><div><button class="ts" type="button" data-seconds="1723.07" aria-label="定位原片 28:43">28:43</button></div><span>是吧呃或者是这个嫁错就是报报报错女儿的这些的话也是属于视频号的一些内容的爆款题材但他们更多的是干这个 AI 短剧挂载以及 AI 短剧原生去变现的跟我们的带货不一样但是他起码验证了一个数据叫什么数据</span></li>
+<li><div><button class="ts" type="button" data-seconds="1744.81" aria-label="定位原片 29:04">29:04</button></div><span>这流量是没问题的流量没问题之后呢我们要解决什么解决转化问题嘛转化其实在我的视角里面只要人群一致</span></li>
+<li><div><button class="ts" type="button" data-seconds="1764.88" aria-label="定位原片 29:24">29:24</button></div><span>转化问题嗯都是能解决了只要人群一致转化问题都是能解决的因为我们会投因为我们会头流把那人群标签打到</span></li>
+<li><div><button class="ts" type="button" data-seconds="1779.38" aria-label="定位原片 29:39">29:39</button></div><span>比这人群标签当他转化数据打出来之后平台推的流量只要不是就是你举个例子我现在卖内衣内裤啊还是这种不是我举个举个极端一的的例子吧我现在卖这个呃呃姨妈巾嘛卖这种产品</span></li>
+<li><div><button class="ts" type="button" data-seconds="1796.63" aria-label="定位原片 29:56">29:56</button></div><span>然后我卖给这个五十岁以上的卖这个六十岁以上的五十九岁以上的女性我能不能卖告诉我能不能卖告诉我那我现在我的题材就是这种题材就是我们呃嗯闺蜜在路上看到了什么什么什么口红然后想买然后这个呃另一个闺蜜有点绿茶</span></li>
+<li><div><button class="ts" type="button" data-seconds="1815.56" aria-label="定位原片 30:15">30:15</button></div><span>啊那这种内容它去吸引出来的人群它就是比较年轻化的但如果说我是这种呃飞机突然爆炸了这种比较降智的这种内容器材那看的人群基本上什么人群啊中老年的人群中老年的人群是可以卖我们现在的产品的但是你如果要卖个姨妈巾你看卖得动吗</span></li>
+<li><div><button class="ts" type="button" data-seconds="1834.94" aria-label="定位原片 30:34">30:34</button></div><span>是卖不动的为什么这些人群都已经绝经了开玩笑了啊然后的话嗯这是我讲我们这个选题选题的来源啊我刚才跟大家讲过了两样题次啊选选题你们还有就是会问我一个就是我们</span></li>
+<li><div><button class="ts" type="button" data-seconds="1851.39" aria-label="定位原片 30:51">30:51</button></div><span>如何去秀探好视频号和呃隔壁平台的这种曝光选题呢嗯一种的话就是我们现在有有这种案例群然后其次的话还有一种的话呃商务在不在群里面在群里的边话你可以把我之前</span></li>
+<li><div><button class="ts" type="button" data-seconds="1868.26" aria-label="定位原片 31:08">31:08</button></div><span>呃如何看这个爆款对标案例的那个素材就我这个账号发的你们可以看一下我这个账号主页发的应该是除置顶之外的第二条啊如何看对标的那个内容把它过一遍就大概能明了了就你看呢起码能够验证这个素材的流量内容能力和转化能力都是没问题的</span></li>
+<li><div><button class="ts" type="button" data-seconds="1890.43" aria-label="定位原片 31:30">31:30</button></div><span>再者选品选品的话我建议大家不要去就是你可以跟爆品没问题跟爆品没问题但不要去今天你打了个绿值你明天又打一个什么什么乱七八糟的东西你换来换去你会丧失自己对产品的理解</span></li>
+<li><div><button class="ts" type="button" data-seconds="1908.92" aria-label="定位原片 31:48">31:48</button></div><span>和丧失自己的独立的主观意识那你就没办法一定没办法做这个东西没办法做自创因为因为你要做自创的话核心是什么核心是你能够解决流量问题你也能够解决转换问题你要干自创的话你像我们用这个红果的内容然后做自创你肯定要自己强行融入这种营销的内容</span></li>
+<li><div><button class="ts" type="button" data-seconds="1929.67" aria-label="定位原片 32:09">32:09</button></div><span>还得让他自画的融入但是你没有对产品的理解你告诉我怎么融入你告诉我怎么融入你最终会很硬性的去把它融入的这吧来个秘书是吧秘书我们今天我们又欣产什么样的产品这种内容题材相信很多人都打过相信很多人都打过啊但打过之后怎么样呢转化差得一塌糊涂啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="1949.55" aria-label="定位原片 32:29">32:29</button></div><span>了胖了这个东西不重要啊吃的比较多然后呃再者就是这个更冒瓶我刚才跟大家讲过了跟冒瓶尽量不要去跨类一幕这个其实我讲了两三年了但是大家就是真正意义上执行起来可能各有各的思路吧</span></li>
+<li><div><button class="ts" type="button" data-seconds="1965.46" aria-label="定位原片 32:45">32:45</button></div><span>但是我还是比较认可这个点你真正意义上沉淀下来自己对产品的理解你能够做好转化你就能够做好转化你有了自己对产品的理解你就能够做好脚本啊这是我们自己的品牌这个就不多说了啊你如果有自己的产品的话你就根据自己的产品来你如果没有自己的产品的话就跟爆品跟爆品的话尽量要围绕什么叫类目</span></li>
+<li><div><button class="ts" type="button" data-seconds="1993.20" aria-label="定位原片 33:13">33:13</button></div><span>跨度不要太大跨度不要太大跨度大了你最终什么东西都沉淀不下来所有的赛道最终沉淀下来的</span></li>
+<li><div><button class="ts" type="button" data-seconds="2002.01" aria-label="定位原片 33:22">33:22</button></div><span>真正意义上能站得住脚的就是有沉淀的能力的团队你要么沉淀下来自己的内容能力嗯内容能力要么就沉淀下来自己的运营能力</span></li>
+<li><div><button class="ts" type="button" data-seconds="2021.71" aria-label="定位原片 33:41">33:41</button></div><span>就这两个能力别无他法 OK 嗯那这次讲到这个选品的维度选品的维度我刚才跟大家讲跟爆品大家谁都会去判断谁都会去一食你刷到一个好的素材它转化好他就是爆品你刷到一个好的素材他转化不好他就是垃圾品</span></li>
+<li><div><button class="ts" type="button" data-seconds="2040.46" aria-label="定位原片 34:00">34:00</button></div><span>当然也不是这么绝对了你肯定要参照三到五个视频或者五到八个视频有大的参照有大的数据反馈你才有相应的自己的推断和决断嗯这是运营的基本技基本技能我只是跟大家讲一个大概好吧</span></li>
+<li><div><button class="ts" type="button" data-seconds="2055.68" aria-label="定位原片 34:15">34:15</button></div><span>然后你们会看到这里我会去排一个岗位那这个选题和选品谁去做运营去做因为只有运营才会懂流量呃有流量的网感以及能够判断这个产品是否有市场潜力</span></li>
+<li><div><button class="ts" type="button" data-seconds="2078.74" aria-label="定位原片 34:38">34:38</button></div><span>嗯你像我们为什么会一直换屏市面上会有大也会有很多爆品轮番的出现为什么会出现因为我们前面打了一个产品竞争它比较爆位一轮很多人跟完之后你会发现你的转化率会下得很厉害</span></li>
+<li><div><button class="ts" type="button" data-seconds="2093.41" aria-label="定位原片 34:53">34:53</button></div><span>你像我们最开始我们打的那个红烧酱和糖素枝为什么我们打红烧酱它最开始爆得很厉害之后我们还要去转糖素枝为什么因为红烧酱它从最开始的应该是点转是多少点转是百分之二十五左右然后掉到百分之十多</span></li>
+<li><div><button class="ts" type="button" data-seconds="2111.04" aria-label="定位原片 35:11">35:11</button></div><span>分之十多我重新我换了一个屏然后拿我们同样的脚本去打一遍打一遍他的转化率又上去了转化率百分之二十六啊然后打一段时他又下去了又下去你你会发现你的所有的推流都是跟你的内容沉淀和你的转化能力相关那你的转化能力跟不上的情况下你暴率也会相应的下降</span></li>
+<li><div><button class="ts" type="button" data-seconds="2129.31" aria-label="定位原片 35:29">35:29</button></div><span>啊所以我们这个内容和产品本身就是环环相扣的你只会搞内容你不会搞产品你不会换屏你不会迭代你的选品的体系你同样也做不出好的案例和好的数据那你只会这个呃选品但是你没有好的内容基础你流量承接能力上不去你还是做不到好的数据所以两者是环环相扣的</span></li>
+<li><div><button class="ts" type="button" data-seconds="2150.21" aria-label="定位原片 35:50">35:50</button></div><span>啊那需要好的运营去做好这个选品和选题那大部分呢你们如果说你们公司没有这样的优质人才那你们就自己去干自己去干这个活就不要让下面的人去干因为你们要相信一个点啊这个我自己悟的就是懂懂内容的</span></li>
+<li><div><button class="ts" type="button" data-seconds="2169.28" aria-label="定位原片 36:09">36:09</button></div><span>就好的编剧不懂电商懂电商的好的这个运营不一定懂什么懂内容</span></li>
+<li><div><button class="ts" type="button" data-seconds="2183.97" aria-label="定位原片 36:23">36:23</button></div><span>就我们运营但是你要想诶老范你是不是自相矛盾了你又让他选题你又让他选题你还说他不懂流量我不是说他不懂流量我是说他妈不懂内容什么叫不懂内容这个运营他妈的文案水平就是很拉拉胯</span></li>
+<li><div><button class="ts" type="button" data-seconds="2202.69" aria-label="定位原片 36:42">36:42</button></div><span>他不懂这个什么环节需要描述什么样的情形需要什么样的情绪需要什么样的站位需要什么样的嗯这个语气去说这个话也不知道什么样的动作形容词但是编剧会搞内容的人会</span></li>
+<li><div><button class="ts" type="button" data-seconds="2217.42" aria-label="定位原片 36:57">36:57</button></div><span>他知道这个流量能爆但是他不知道这个内容应该怎样去写明白我意思吗内容和选题是两个概念选题是选一个有流量的内容内容本质上是为内容负责为下面的所有的路径为剧本为这个</span></li>
+<li><div><button class="ts" type="button" data-seconds="2233.86" aria-label="定位原片 37:13">37:13</button></div><span>嗯分进去做铺垫啊理解的话打个理解 OK K 嗯电商太养人了是这样的 OK 那这个就活就是运营去干的如果说没有运营在</span></li>
+<li><div><button class="ts" type="button" data-seconds="2249.93" aria-label="定位原片 37:29">37:29</button></div><span>没有运营家老板去做啊老板去做啊我们公司就我我自己去做了啊我说开始啊到现在的话我们公司的运营也有这种基本意识了他们会在群里面发哦我应该没登录啊不好意思登录一下哦</span></li>
+<li><div><button class="ts" type="button" data-seconds="2270.98" aria-label="定位原片 37:50">37:50</button></div><span>算了他没谈没谈就不干了啊然后呃再到下面的话是我们的脚本组长创新剧本组长创新创作我们的这个组长的话啊现在是把它分割了啊组长和编剧啊一块做的</span></li>
+<li><div><button class="ts" type="button" data-seconds="2286.62" aria-label="定位原片 38:06">38:06</button></div><span>我们会有流量脚本和这个营销脚本你们其实可以大多数可以掠过这个流量脚本因为做长期号的话呃我们才需要去研究这个流量脚本你做短期号你直接解决这个营销脚本就行了但如果想想做长期号的话</span></li>
+<li><div><button class="ts" type="button" data-seconds="2301.23" aria-label="定位原片 38:21">38:21</button></div><span>就得去思考我们也要给平台贡献这种内容数据能够拉高这个用户的活跃度能够拉高用户在平台消耗的这样的一个内容时长平台才会给你持持续源源不断去留这个是针对于账号的整个维度的啊流量脚本和营销脚本都要走</span></li>
+<li><div><button class="ts" type="button" data-seconds="2318.76" aria-label="定位原片 38:38">38:38</button></div><span>那你如果是想做短期的你直接研究营销脚本就行了我们今天还是围绕营销脚本去去讲因为大部分其实都是干短期的那这个是谁做呢这个是编导去做嗯编导去做这个是叫脚本嘛也叫剧本嘛编导去做</span></li>
+<li><div><button class="ts" type="button" data-seconds="2334.54" aria-label="定位原片 38:54">38:54</button></div><span>编导出啊这里就会涉及到两个岗位了我刚才说过了一个是什么一个是运营一个是编导啊这里讲的是编导上面讲的是运营嘛吧编导港运营岗然后再往下走生成简辑给剧本分进资产</span></li>
+<li><div><button class="ts" type="button" data-seconds="2353.56" aria-label="定位原片 39:13">39:13</button></div><span>这里其实没给到分禁啊分进是他们自己做的给剧本资产其实也没给啊资产也是自己做的啊给剧本嗯给剧本然后他们自己去生成这种呃分金提示词和内容啊去做抽卡的处理</span></li>
+<li><div><button class="ts" type="button" data-seconds="2373.51" aria-label="定位原片 39:33">39:33</button></div><span>生成给剪辑啊生成剪辑给剧本然后这个是我们的抽卡剪辑师啊有部分的公司会把它分为两个岗位一个叫抽卡师还有一个叫剪辑师</span></li>
+<li><div><button class="ts" type="button" data-seconds="2393.00" aria-label="定位原片 39:53">39:53</button></div><span>如果公司人员比较健全的情况下建议还是分成两个岗位如果不是很健全的情况下抽个剪辑放一块啊这样的话不会有太大的冲突啊再往下面的话就是我们的账号内容发布了啊内容发布我们流量素材营销素材这不用独讲了我们会运营三个平台啊三个平台同步运营不不影响</span></li>
+<li><div><button class="ts" type="button" data-seconds="2411.01" aria-label="定位原片 40:11">40:11</button></div><span>你们应该也看到我们这个隔壁平台的爆款数起来了这个的话相当于我们以视频号为主然后以隔壁平台你就随便发发上去他有时候也能大爆大爆也能卖个大几万其实也还比较简单啊就多了多了一个发布的步骤这个呢也是抽卡剪辑师就剪辑完之后做好了之后</span></li>
+<li><div><button class="ts" type="button" data-seconds="2430.35" aria-label="定位原片 40:30">40:30</button></div><span>直接他们自己发布了然后这个关于这个头流运作头流运作的话我们会有三个四个班次四个班次分别是呃早上六点钟然后下午的三点半</span></li>
+<li><div><button class="ts" type="button" data-seconds="2445.27" aria-label="定位原片 40:45">40:45</button></div><span>晚上的六点钟和晚上的十点半啊三个班次这是针对我们的产品如果说你的客单价也是比比较低客单价卖这种九块九的品啊你像我们出价最高是给到六十一 R Y I 出价最高给到一点六六</span></li>
+<li><div><button class="ts" type="button" data-seconds="2461.69" aria-label="定位原片 41:01">41:01</button></div><span>这一关于头流的板块哦然后再后端的转化这些东西应该就不用多讲 OK 啊这是我们的一整个运营体系其实就围绕三个板块讲吧第一个的话是讲这个</span></li>
+<li><div><button class="ts" type="button" data-seconds="2480.76" aria-label="定位原片 41:20">41:20</button></div><span>第一个话是讲这个叫什么来着呃对前端嘛前端的话就核心就是解决好你的内容生产内容生产你要需要给到选品需要你要做什么产品你得告诉你的内容生产人员</span></li>
+<li><div><button class="ts" type="button" data-seconds="2494.72" aria-label="定位原片 41:34">41:34</button></div><span>你要做什么样的选题你得告诉你们内容生产人员所以会有运营去负责选题选品和选题然后再往后走是嗯选完评选完题之后要给到我们的编导然后我们编导根据我们的选品和我们的选题</span></li>
+<li><div><button class="ts" type="button" data-seconds="2509.86" aria-label="定位原片 41:49">41:49</button></div><span>啊去做呃剧本的生成剧本生成完之后要给到我们的谁给到我们的抽卡剪辑师然后把一条视频完整的制作出来然后再去发布发布完之后投手再去扣溜运营两班倒嘛运营的话我们现在是两班倒啊早班的话是早上的</span></li>
+<li><div><button class="ts" type="button" data-seconds="2526.93" aria-label="定位原片 42:06">42:06</button></div><span>九点钟到晚上的六点半晚班的话是晚上的啊不对是下午的一点半到晚上的应该是十点钟吧嗯短期号发的视频一开始就能跑自然流还需要去头流车转化吗</span></li>
+<li><div><button class="ts" type="button" data-seconds="2543.83" aria-label="定位原片 42:23">42:23</button></div><span>一开始就不能跑自然流但是你要关心一个点它能跑自然流它能带来高呃比较精度比较高的转化吗如果带不来精度比较高的转化我建议可以付费进去强行矫正一下它的退流人群</span></li>
+<li><div><button class="ts" type="button" data-seconds="2564.07" aria-label="定位原片 42:44">42:44</button></div><span>我这里对我这里给大家做一个中场的运营讲解吧就大家有问题的话可以打在公屏上完事之后呢嗯待会的话我再去跟大家讲一下我们的内容生成体系里面包含了哪些的呃流程和呃操作的方式好</span></li>
+<li><div><button class="ts" type="button" data-seconds="2583.52" aria-label="定位原片 43:03">43:03</button></div><span>不客气啊其实大家最近问我比较多就是问老范就啊是不是最近头流这个短剧会比较好起我们头流我们应该是蛮还蛮有发言权的我们短剧头流一个月我看我给他调一下数据吧短剧头流一个月消耗应该是一百多万</span></li>
+<li><div><button class="ts" type="button" data-seconds="2604.70" aria-label="定位原片 43:24">43:24</button></div><span>你你跟我说特别好喜我其实没什么特别感觉可能就是有些人拿着这个付费的噱头然后去招一些学员嘛其没那么多门门道道本质核心还是你的剧情素材好跑还有自然好跑然后的话我们实实际的感觉我们九月份十月份</span></li>
+<li><div><button class="ts" type="button" data-seconds="2622.11" aria-label="定位原片 43:42">43:42</button></div><span>我们头流会比较呃好打一些比较好消耗一些然后在十一月份的时候反而我们头流中间熔断的这个呃情况会更加的频发啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="2637.79" aria-label="定位原片 43:57">43:57</button></div><span>短期都是卡新号外展嘛大部分都是卡新号外展还有小部分会去刷千粉这种刷钱粉呢其实本质逻辑都差不多啊成本的话外展会稍微低一点短剧头流付费中嘛我付费很轻了我刚才说了付费占比的话差不多百分之二十到百分之三十了</span></li>
+<li><div><button class="ts" type="button" data-seconds="2657.28" aria-label="定位原片 44:17">44:17</button></div><span>脚本可以讲讲吗脚本呢是接接下来的内容我待会会跟大家讲头流应该过审率也不高吧</span></li>
+<li><div><button class="ts" type="button" data-seconds="2672.12" aria-label="定位原片 44:32">44:32</button></div><span>头流首审我们叫首审就是我们呃先投上去然后它审核通过然后加热中这种过程率有百分之八十百分之八十的素材都能过审但投流的二审就是在我们投流的过程中你可能素材达到了三万五万十万啊这种流量层级他们会有呃机审和人审</span></li>
+<li><div><button class="ts" type="button" data-seconds="2692.21" aria-label="定位原片 44:52">44:52</button></div><span>然后基本人手他们卡审率还是蛮高的卡审应该卡了百分之五十到百分百分之六十吧嗯这个能理解吗呃这边有渠道吗渠道的话你可以联系公司商务啊这个我不清楚起量视频衰配周期是几天这个不一定的</span></li>
+<li><div><button class="ts" type="button" data-seconds="2710.22" aria-label="定位原片 45:10">45:10</button></div><span>你我刚才还是回到一个点嘛就是如果说你的内容是你新开创的你就举个例子嘛你用红博短剧的内容然后结合你的产品营销你开创了一个新的内容脚本而这种内容脚本在市频化上面你是头一个那它上限就比较高了它上限周期的话可能是一个礼拜</span></li>
+<li><div><button class="ts" type="button" data-seconds="2727.54" aria-label="定位原片 45:27">45:27</button></div><span>一个礼拜然后它播放量能够跑三四百万啊当然是前提是你的屏也好内容也好的情况下他能够跑到这样的一个数据然后三四百万你想都不用多想肯定是四十万销售额打底的啊如果说你的转化做得很差那就另换了啊另啬</span></li>
+<li><div><button class="ts" type="button" data-seconds="2748.42" aria-label="定位原片 45:48">45:48</button></div><span>展外长刚才已经讲过了呃号爆过一波就引形线流了咋调整换了四五个号了啊你像这种大大概率啊兄弟因为它本质上是因为同质化啊大概率你还是抄着同行的脚本然后你大爆之后平台审核就是你整体的账号的</span></li>
+<li><div><button class="ts" type="button" data-seconds="2766.93" aria-label="定位原片 46:06">46:06</button></div><span>原创度不高所以给你引形限流了啊你如果真正意义上你要做长期耗嗯就得说你的去虫率要高于百多少个点具体我不清楚会就会不会就不会啊只是我看了很多的案例包括我们自己的体感也是如此</span></li>
+<li><div><button class="ts" type="button" data-seconds="2783.61" aria-label="定位原片 46:23">46:23</button></div><span>啊包括你可以搜索我们的账号我们的范先生那个账号流量照常还是正常的啊发了三个多月了还是正常的号爆过一波就已形了我刚才已经讲过了个人号还能玩吗还是都需要卡外展</span></li>
+<li><div><button class="ts" type="button" data-seconds="2798.88" aria-label="定位原片 46:38">46:38</button></div><span>我就跟你们讲一个反其道而行之的话如果说你是个人我反而更建议长期好不要去打那种短期好别人短期好你承立不下来任何东西而你想要去拼内容拼这个数量</span></li>
+<li><div><button class="ts" type="button" data-seconds="2816.47" aria-label="定位原片 46:56">46:56</button></div><span>拼这个运营你又拼不过其他的团队是还是不是如果觉得是你靠什么东西可以打赢同行靠内容的深度我更建意做长期好啊更建意做长期好你好好去研究内容</span></li>
+<li><div><button class="ts" type="button" data-seconds="2834.73" aria-label="定位原片 47:14">47:14</button></div><span>每天他妈没没其他事自己好好刷刷红果刷刷同行嗯刷完之后自己有什么新奇的这个选题的方向用心把你那个剧本打磨打磨再打磨打磨完之后做一个内容它是质量差不要紧没关系不影响</span></li>
+<li><div><button class="ts" type="button" data-seconds="2853.04" aria-label="定位原片 47:33">47:33</button></div><span>我做十个我能起一个就够养活你很久了嗯怎么看最近的那种白象和新疆棉袜那种号那种如果说你是</span></li>
+<li><div><button class="ts" type="button" data-seconds="2867.68" aria-label="定位原片 47:47">47:47</button></div><span>你是个人团队你想做这个你就是为品牌打个工嘛啊嗯其实可以做内容接商单其实这个也也能行因为他毛利率会比较低然后这种更多是打品牌试人的所以品牌一般会放两个东西一个叫做展位费</span></li>
+<li><div><button class="ts" type="button" data-seconds="2886.47" aria-label="定位原片 48:06">48:06</button></div><span>就是说你给人家做品宣了嘛给人家做品宣的会有转位费就相当于是商单然后其次第二个点你带货会有佣金那佣金不会很高百分之十到百分之二十个点吧基本上都是这个数据嗯一般一条素材多少分钟</span></li>
+<li><div><button class="ts" type="button" data-seconds="2904.07" aria-label="定位原片 48:24">48:24</button></div><span>一般医疗负责这个没有限定没有限定啊我们最短的有五分钟的最长的也有十五分钟的没有限定你自己去这个没没有限定也没有标准因为你短的也能报长的也能报核心还是内容</span></li>
+<li><div><button class="ts" type="button" data-seconds="2922.90" aria-label="定位原片 48:42">48:42</button></div><span>心还是你能不能留住用户你像我们深正意义上去研究脚本会研究为什么这个内容能够让用户停留它开头有什么特殊点它的中间哪些点强行的留住了用户留下了哪些疑惑然后再到转化这一幕环节我们又会把它猜透</span></li>
+<li><div><button class="ts" type="button" data-seconds="2940.67" aria-label="定位原片 49:00">49:00</button></div><span>我凭什么在这个点我要插切我的产品这个切口是非常重要的那切口之后是我们的整体的营销的转化的环节啊第一步是开单跟直播一样是吧开单啊讲到我们这个产品这个产品它原价是多少钱</span></li>
+<li><div><button class="ts" type="button" data-seconds="2956.92" aria-label="定位原片 49:16">49:16</button></div><span>啊那现价是多少钱今天的福利价是多少钱然后今天这个这波活动是多少名额然后最后结结尾是转款那这个活动错过我们就没有了 OK 结束一整套体系砸下来用户都经历过五六轮的洗刷了告诉你妈这个活动很</span></li>
+<li><div><button class="ts" type="button" data-seconds="2973.22" aria-label="定位原片 49:33">49:33</button></div><span>很爆那你到底买不买嘛所以它转化率会上去啊不是而不是说我们介绍个产品纯硬广去营销它转化率差很正常因为你没有把用户留住要么就机制好要么你就足够便宜没了因为我们本质上我们短期打打进来用户它优质用户的资产就非常少</span></li>
+<li><div><button class="ts" type="button" data-seconds="2988.92" aria-label="定位原片 49:48">49:48</button></div><span>所以我们最开始卖的二十九你像我们后面摆的这我们最开始卖这个二十九块九啊五十九块九四十万卖不卖的东告诉它是标很难卖得东因为市场底市场价格就摆来里很透明的</span></li>
+<li><div><button class="ts" type="button" data-seconds="3005.01" aria-label="定位原片 50:05">50:05</button></div><span>啊你要卖这种品应该怎么样去打打硬广营销投流我们纯付费去干而不是像我们这种干短剧的内容啊所以说你要么就你通享只有三种东西它转化率会比较好要么就是你的价格足够便宜</span></li>
+<li><div><button class="ts" type="button" data-seconds="3020.09" aria-label="定位原片 50:20">50:20</button></div><span>价格足够便宜薅羊毛的第二个叫什么叫你的机制足够给力啊你像我们卖中客单的你像那个玉米葛跟什么什么什么什么粉那个就是典型的而你是吧买一罐送两罐买两罐送一罐还是什么乱七八糟的那个看起来就很多</span></li>
+<li><div><button class="ts" type="button" data-seconds="3041.49" aria-label="定位原片 50:41">50:41</button></div><span>机制如够给力你包括卖红烧酱也是同样的逻辑是吧九块九七包买五包送两包然到手我一共整整七包然后呃这是我刚才讲了两个点嘛第一个点叫做呃功效哦不是第一个点叫做这个价格足够低啊薅羊毛的第二个叫做</span></li>
+<li><div><button class="ts" type="button" data-seconds="3061.56" aria-label="定位原片 51:01">51:01</button></div><span>机制足够给力那你这个客单的话可以锁在九块九到五十九块九之间你机构足够给力啊不机制足够给力的话它转化率也会比较高你像我们最简单的就是你你们可以去收那个南极灵虾三十九块九好大一个然后</span></li>
+<li><div><button class="ts" type="button" data-seconds="3079.26" aria-label="定位原片 51:19">51:19</button></div><span>买三十九块九是相当于是六加二一共倒手八包啊那人家转化率也嘎嘎的转化率百分之二十多呢然后第三种是什么第三种擦功效嘛差功效最最典型的就是四宝茶和姜粉嘛啊这种很好擦功效的还有我们的艾灸贴</span></li>
+<li><div><button class="ts" type="button" data-seconds="3097.95" aria-label="定位原片 51:37">51:37</button></div><span>还有那个美卡博这些眼罩嘛啊本质上都是他工效的内容嗯短剧带货的斗斗计划怎么搭建好点目前付费占比好高全靠付费自然六拉不起来自然六拉不起来你首先你要看的是你前端的投产</span></li>
+<li><div><button class="ts" type="button" data-seconds="3116.33" aria-label="定位原片 51:56">51:56</button></div><span>大概是多少你前在头产一点一点四一点五那你这种就把压价压下来你压价如果压下来他妈不跑了那就是素材问题就不用去研究了啊你全靠付费自然流达不起来你如果说能打正投产你可以全靠付费吗全靠付费你把它拉到一定性能流量去你知我们之前干了个融媒体</span></li>
+<li><div><button class="ts" type="button" data-seconds="3135.95" aria-label="定位原片 52:15">52:15</button></div><span>有没有刷到过我们的融媒体融媒体账号我们单个融媒体账号应该是也干了十多二十个吧那个是怎么打的我们他么打到一百万播放的时候再跑到一百万以上的时候他猛跑开始跑这样流了但你一百万播放你都没打到</span></li>
+<li><div><button class="ts" type="button" data-seconds="3153.79" aria-label="定位原片 52:33">52:33</button></div><span>他不好他前面全是就跟你说的一样把我笔捡起来给我嗯一样的啊我的笔 HELLO 啊笔掉地上了嗯</span></li>
+<li><div><button class="ts" type="button" data-seconds="3175.05" aria-label="定位原片 52:55">52:55</button></div><span>嗯我昨天起号新发了第一条素材报了跑了一千万播放今天涨粉涨到八万今今天有点吊难然第二个作品体限了流量这个有关联吗没关联你大爆之后你流量他妈几百都正常</span></li>
+<li><div><button class="ts" type="button" data-seconds="3188.02" aria-label="定位原片 53:08">53:08</button></div><span>啊不影响你能有几千说明你们账号起码没有问题你正常去发就行了兄弟嗯新号有没要扶持的啊是的差不多是这个体系所以我们新号会更好报一些然后老号的话我们一般会有一个周期</span></li>
+<li><div><button class="ts" type="button" data-seconds="3203.12" aria-label="定位原片 53:23">53:23</button></div><span>十到十五天的周期会把它放在那里这为什么你们会发现就我们有一些老号包括我跟他们讲的也是一样的我们会准备两个账号循环去发一个账号发半个月另一个账号发半个月这样去啊也可以也可以说一个账号发一周另一个账号发一周这样嗯</span></li>
+<li><div><button class="ts" type="button" data-seconds="3221.03" aria-label="定位原片 53:41">53:41</button></div><span>O K 感情就是压下来动不了抬上去开始亏然后只能靠付费赚个百来块钱你靠付费能赚个百来块钱你就持续的追付费你可能你投到十万的时候他能跑你投到二十万的人跑跑到投到三十万人跑投到五十万人跑投到一百万能跑这都不确定一个是</span></li>
+<li><div><button class="ts" type="button" data-seconds="3239.35" aria-label="定位原片 53:59">53:59</button></div><span>你像我们头六预算一百就都会拉得很满除非是他已经开始大量跑自海流了那我的压价就压得非常低你像九块九的产品你们正常出价可能在四十多五十多我如果说我已经跑自海流的我出价会压得很低我可能就九块九的产品我压二十个多</span></li>
+<li><div><button class="ts" type="button" data-seconds="3255.03" aria-label="定位原片 54:15">54:15</button></div><span>R Y 直接达到三到四这样 AI 原创硬广视频这种是不是属于短机号你想都不用想肯定买短机号他短期号本质上原不是源自于你是 AI 内容源自于你的营销属性过重你全部都是这种营销属性过重的内容你账号本身就是</span></li>
+<li><div><button class="ts" type="button" data-seconds="3275.33" aria-label="定位原片 54:35">54:35</button></div><span>营销号营销号限流很正常那家平分换号去住嗯 OK 那运营的话我们就暂时先讲到这个点然后待会的话会留一点点时间跟大家去讲我们运营的其他的问题点以及我们现在</span></li>
+<li><div><button class="ts" type="button" data-seconds="3293.68" aria-label="定位原片 54:53">54:53</button></div><span>的应对的处理方式然后接下来再给大家看一下就是我们的哇这个小时消耗还可以嗯再下会给大家看一下我们的啊我们的这个内容生成的思维导图</span></li>
+<li><div><button class="ts" type="button" data-seconds="3312.49" aria-label="定位原片 55:12">55:12</button></div><span>我</span></li>
+<li><div><button class="ts" type="button" data-seconds="3327.33" aria-label="定位原片 55:27">55:27</button></div><span>你都被判营销号了你还养个蛋养号待会儿待会儿再讲吧好吧 OK 那你像我们这个你们如果想做内容呢你们可以自己截个图吧或者找边营要一下我们的这个思月导图</span></li>
+<li><div><button class="ts" type="button" data-seconds="3347.28" aria-label="定位原片 55:47">55:47</button></div><span>那我们首先剧本策划啊对标视频转剧本这个我们的运营选完题之后一般会选个视频给到我们的呃编导编导再根据我们的对标视频去转剧本这是转剧本的一些基础的提示词那剧本的话我就不去详解了然后待会的话我会用大屏</span></li>
+<li><div><button class="ts" type="button" data-seconds="3366.38" aria-label="定位原片 56:06">56:06</button></div><span>去告诉大家我们的这个呃我们的剧本是如何去做的然后其次剧本的内容优化那会用到我们的习稿提示词和扩写提示词那些这些都是诶很很标准化的东西这个的话你们需要的话找命一要就行了然后其次第三个点</span></li>
+<li><div><button class="ts" type="button" data-seconds="3386.08" aria-label="定位原片 56:26">56:26</button></div><span>书关于分镜提示词分镜提示词我们研究了很久包括你们肯定也会存在相应的问题就是说为什么说我们做出来分镜它的转场和人物的丝滑度要更高但是你们用的这一套分镜提示词做出来的这个内容它其实嗯跟我们的差异会比较大</span></li>
+<li><div><button class="ts" type="button" data-seconds="3407.34" aria-label="定位原片 56:47">56:47</button></div><span>但核心呢我们研究到今天它核心并不是说我们有很标准化的东西一套就能够给你很好的分析离智词核心是你这个人基于我对内容的理解如何去手动的优化没错就是手动的优化这个还是靠人物的</span></li>
+<li><div><button class="ts" type="button" data-seconds="3425.74" aria-label="定位原片 57:05">57:05</button></div><span>灵活性吧人的机动性并不是靠这个并不是靠这个类呃不是靠这个标准化的流程才能做到的事所以还比较考验人分正提是词之后就是资产的生成资产的生成这个不用多讲了为什么呢因为它本质上就是</span></li>
+<li><div><button class="ts" type="button" data-seconds="3442.27" aria-label="定位原片 57:22">57:22</button></div><span>EP TACK 不对就是这个 G P T 根据我们想要的内容然后去做体系化的生成啊呃我们会有人物以及人物音频还有我们工具我们的道具啊所有东西做好三视图就行了</span></li>
+<li><div><button class="ts" type="button" data-seconds="3460.60" aria-label="定位原片 57:40">57:40</button></div><span>然后再到下面是内容生成工具啊我们的视频生成会用到我们现在主要用的就是小云雀了 S三二点零还有万三点零诶你们现在用的是</span></li>
+<li><div><button class="ts" type="button" data-seconds="3475.12" aria-label="定位原片 57:55">57:55</button></div><span>C 二点零还是万 三点零啊用的多一点的如果是二点零的话扣个二三点零的话扣个三我看一下因为我近期发现他们两个模型生产出来的素材的暴率差异还是蛮大的</span></li>
+<li><div><button class="ts" type="button" data-seconds="3493.34" aria-label="定位原片 58:13">58:13</button></div><span>万三二点零三二点零三这个一比一是吧万三二点零好的好的好的然后这些生辰我相信我应该不用跟你们多讲因为你大多数其实在直播间能够听到现在的大多都其实都会那容生成</span></li>
+<li><div><button class="ts" type="button" data-seconds="3510.96" aria-label="定位原片 58:30">58:30</button></div><span>是啊嗯二点五高级啊你是有钱人嗯怎么说哪个爆率高点我感觉万三点零的爆率高点我们用二点零的话做流量中</span></li>
+<li><div><button class="ts" type="button" data-seconds="3530.40" aria-label="定位原片 58:50">58:50</button></div><span>和营销内容怎总感觉差点意思就万三点零的话它对于内容对于你提示词的要求会更加精度会要求会更加高一些然后二点零的话他你给他一个模糊一点的内容它能够生成相对而言比较确定性一点的内容</span></li>
+<li><div><button class="ts" type="button" data-seconds="3548.10" aria-label="定位原片 59:08">59:08</button></div><span>但是呢 C 的模型它的人物的表情面部的表情神态啊各方面会比较僵硬一些万三点零的模型它就是人物的面部模型处理会更好一些啊这是自己的一些小要理解啊现在做四八零啊七二零肯定做七二零啊做啥四八零</span></li>
+<li><div><button class="ts" type="button" data-seconds="3569.32" aria-label="定位原片 59:29">59:29</button></div><span>全部都用全都不报啊其实四八零和七二零怎么说呢啊没有本质上的差异啊你可以呃你如果基于成本的考虑你可以用四八零啊你如果说不在乎这个成本你用七二零就行啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="3589.40" aria-label="定位原片 59:49">59:49</button></div><span>核心啊还是你的分级离志词全都用全都不报不行哦我的四八零超分超分有用吗超分真有用吗</span></li>
+<li><div><button class="ts" type="button" data-seconds="3602.38" aria-label="定位原片 1:00:02">1:00:02</button></div><span>没有接私人台子嘛接私人台子它会有一个核心核心点核心问题点就是他没办法去做标准化的复制你能够供击一个人两个人用你能够恭喜你团队他妈十几二十个人用吗</span></li>
+<li><div><button class="ts" type="button" data-seconds="3620.86" aria-label="定位原片 1:00:20">1:00:20</button></div><span>是不好攻击的嗯幺零八零你一步到位啊没必要了我们又不是做那种优质短剧也不是做那种精品剧的的团队没必要</span></li>
+<li><div><button class="ts" type="button" data-seconds="3636.21" aria-label="定位原片 1:00:36">1:00:36</button></div><span>个人可以用是的你如果要这个标准化复制你肯定走平台会更好一些走官方平台小云切 LTV啊这些是用的比较多的短期带货现在是超级红利期不不是不是</span></li>
+<li><div><button class="ts" type="button" data-seconds="3651.30" aria-label="定位原片 1:00:51">1:00:51</button></div><span>你知道的时候他妈的已经好多人知道了你现在跟多少人竞争他不是超级红利期了超级红利期早过了但是他同样有红利期他是一个我觉得在今年啊我可能在明年嘛明年三四月份之前啊还会有很大的这样的一个市场空间因为我马上就要过年了嘛</span></li>
+<li><div><button class="ts" type="button" data-seconds="3671.71" aria-label="定位原片 1:01:11">1:01:11</button></div><span>过年了会有一波很大的爆量的机会啊希望大家都能抓到这种尤其是食品嗯我那个千万爆款就是四八零超分起码画质强一点我觉得核心还是内容是的呃你那个怎么说呢你说千万的爆款用四八零超分得来的我我并不认可</span></li>
+<li><div><button class="ts" type="button" data-seconds="3692.43" aria-label="定位原片 1:01:32">1:01:32</button></div><span>因为它本质上是什么本质上是因为第一个信号有扶蚀其次第二个点你的内容刚好卡到平台平台的这样的一个推流机制上面其次第三个点你同时间同周期内的竞争可能没那么激烈的情况下你刚好跑在数据跑在前面了然后得到数数据的反馈跟你的画质没什么太大关系还是你的脚本和你的整体的运营体系</span></li>
+<li><div><button class="ts" type="button" data-seconds="3712.03" aria-label="定位原片 1:01:52">1:01:52</button></div><span>啊因为报流量内容没什么太多用流量千万爆款应该谁都有啊嗯流量养上来之后干挂车你可能你现在发的第二条的内容三千多播放然后几天的播放然后你发第三条你你如果发带货的内容的情况下你可能带货的内容才几百的播放</span></li>
+<li><div><button class="ts" type="button" data-seconds="3730.87" aria-label="定位原片 1:02:10">1:02:10</button></div><span>这都有都有都有这种可能的就是你内容内容数据跟上去了但你转化数据没跟上去或者说你转化数据跟上了但是你的内容不满不不不不满足平台的推流的预知千万爆括有多少节目位嘛这是流量内容不是营销内容</span></li>
+<li><div><button class="ts" type="button" data-seconds="3748.81" aria-label="定位原片 1:02:28">1:02:28</button></div><span>啊你千万真正意义上你千万爆款哎我还真看到过千万爆款卖多少钱千万爆款帮我卖一百四十八万啊 JV 啊大中九块九的产品</span></li>
+<li><div><button class="ts" type="button" data-seconds="3765.14" aria-label="定位原片 1:02:45">1:02:45</button></div><span>嗯现在短剧带货不能投放都是做五分以上的还是五分下你是说隔壁平台吧隔壁平台抖音的话它是不能投放的五分钟以上的是不能投放的但五分钟以下的短剧可以投放你们如果要卡点我觉得找机会的话抖音其实付费有很大的红利</span></li>
+<li><div><button class="ts" type="button" data-seconds="3784.47" aria-label="定位原片 1:03:04">1:03:04</button></div><span>你做这个五分钟以下的内容然后去抖音去投流因为你的同行都没投流因为同行在五分钟以上的不能投流</span></li>
+<li><div><button class="ts" type="button" data-seconds="3800.88" aria-label="定位原片 1:03:20">1:03:20</button></div><span>短剧在视频号你做多长多能投放我们现在常试内容多能投放不影响真的我考虑这个点啊你们有没有人去尝试一下做这个隔壁平台五分钟以下的内容</span></li>
+<li><div><button class="ts" type="button" data-seconds="3818.58" aria-label="定位原片 1:03:38">1:03:38</button></div><span>去投放我觉得有很大的很大的机会因为大部分人做的常试内容你的同行都是常试内容但是你的同行都没有脱流因为不能脱流隔命平台是五分钟以上的流裤不给投放</span></li>
+<li><div><button class="ts" type="button" data-seconds="3836.34" aria-label="定位原片 1:03:56">1:03:56</button></div><span>不好意思没用这嗯视频要投什么头晕心度啊投什么头晕心动好了还有其他问题吗我今天先喝了点小酒啊头有点晕晕呢</span></li>
+<li><div><button class="ts" type="button" data-seconds="3853.97" aria-label="定位原片 1:04:13">1:04:13</button></div><span>啊跟你们讲完之后准备下播了下播回家睡觉了嗯这波也是两个多月吧没有直播了所以肉眼可见的放了兄弟们你们今天已经有三个人说我胖了不要再说了谢谢有点打击人嗯</span></li>
+<li><div><button class="ts" type="button" data-seconds="3874.62" aria-label="定位原片 1:04:34">1:04:34</button></div><span>投什么计划成交成交 R Y 成交三条阶梯你客单价多少我可以跟你讲一下范总每天工作到几点每天工作呃九点到十点嘛啊这样九点到十点你如果起得早的话就是这样你起得晚的话更晚一点咯</span></li>
+<li><div><button class="ts" type="button" data-seconds="3894.28" aria-label="定位原片 1:04:54">1:04:54</button></div><span>营养跟上了你妈干电商的就是他妈语句研究都这么透啊什么违规值都不说啊营养跟上了对营养跟上九块九的客单我报一个阶梯给你们啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="3912.06" aria-label="定位原片 1:05:12">1:05:12</button></div><span>六幺五七六幺五七四五七三六幺五七五三嗯成交出价阶梯三阶梯各出价三百 R Y 投多少 R Y 投一点</span></li>
+<li><div><button class="ts" type="button" data-seconds="3928.46" aria-label="定位原片 1:05:28">1:05:28</button></div><span>一点投一条 R Y 投一条一点一点七差不多吧一点七上下就行了嗯盖了没信心了听你讲一下信心又回来了就这妈胡扯了吗你相信自己能成就能成兄弟啊人定胜天天道酬勤</span></li>
+<li><div><button class="ts" type="button" data-seconds="3946.32" aria-label="定位原片 1:05:46">1:05:46</button></div><span>你看上面大家有的 I D 那个没料粉丝能拍的本来就有做剧和号的成本再加上投付费打一个本差不多一千多了哎兄弟我问你一个话你如果不投付费你都得得被淘汰掉那你取决于只有两个点了这个事要不要干</span></li>
+<li><div><button class="ts" type="button" data-seconds="3965.73" aria-label="定位原片 1:06:05">1:06:05</button></div><span>如果要干我就要投流如果我不干我就可以不投流了因为我们抱怨市场环境没没就都没办法解决问题的啊我们只能说解解决不了市场我们只能解决我们自己我以前我也很讨厌付费我说妈的</span></li>
+<li><div><button class="ts" type="button" data-seconds="3983.08" aria-label="定位原片 1:06:23">1:06:23</button></div><span>卖十块钱的东西我要投多少钱我投投五投五块钱成交一单就赚了五毛钱以前不都这样嘛五毛钱十块钱的东西不就百分之五的净利润吗我们之前打的不都这样吗打了哪个品不是净率百分之五毛利率百分之十左右</span></li>
+<li><div><button class="ts" type="button" data-seconds="4001.33" aria-label="定位原片 1:06:41">1:06:41</button></div><span>五七三什么意思五七三就是我们呃往下压大的幅度你像六一五七五三不就是压四个洞吗</span></li>
+<li><div><button class="ts" type="button" data-seconds="4019.72" aria-label="定位原片 1:06:59">1:06:59</button></div><span>所以怎么说呢我们之前打那个短影的时候也是一样你们有没有经过短影的时代了经历过短影的扣个小一我看一下打过短影的扣个小一来</span></li>
+<li><div><button class="ts" type="button" data-seconds="4035.75" aria-label="定位原片 1:07:15">1:07:15</button></div><span>老大六十克单价怎么出啊应国之补大概怎么出价六十的客单价你毛利率多少 OK 打短影的应该都知道我们最开始短影我们打不打头流的告诉我打不打头流你投不投牛短影投不投流告诉我</span></li>
+<li><div><button class="ts" type="button" data-seconds="4053.04" aria-label="定位原片 1:07:33">1:07:33</button></div><span>最开始是不是妈都全是自然流你百分之八十的毛利率你还想屁死啊直接一点一点一点二直接把兔通拉满拉满完之后人群精度上去的时候再压价就行了</span></li>
+<li><div><button class="ts" type="button" data-seconds="4068.52" aria-label="定位原片 1:07:48">1:07:48</button></div><span>当时记得去你们公司看你们直接打起来真牛逼嗯那那都那都古古老过去时了很简单那那个时候短影就是我们不最开始是不投流嘛流量爆了之后开直播嘛</span></li>
+<li><div><button class="ts" type="button" data-seconds="4083.08" aria-label="定位原片 1:08:03">1:08:03</button></div><span>那时候最开始最早期的时候你都不需要去说拉人生经络啊啥的你直播间算小果就是能赚钱但到后面你会会发现短影为什么什么时候最火就二四年嘛二四年为什么最火因为大家都研究的短影短影不叫自然流短影叫什么短影叫微腹飞跳动自然流晒不是告诉我晒来不是</span></li>
+<li><div><button class="ts" type="button" data-seconds="4103.97" aria-label="定位原片 1:08:23">1:08:23</button></div><span>你们最起码放量都投过吧商品点击投过吧商品成交成加 R Y 都投过吧他互动投过吧是不是都投过那时候为什么要投流告诉我你的同行不投流你投流你是不是有更更大的竞争优势告诉我</span></li>
+<li><div><button class="ts" type="button" data-seconds="4120.19" aria-label="定位原片 1:08:40">1:08:40</button></div><span>你的同行不投流他就像那个兄弟说的我的素材昨天跑一千万的部放我今天只能跑几千的部放几千的部分我流了成绩我都破不了但是你同行投流他调掉素材破流量成绩他调掉了素材破了流量成绩之后没跟你竞争也没跟其他同行竞争他就有更大的机会能够接束什么结束自然轮</span></li>
+<li><div><button class="ts" type="button" data-seconds="4140.21" aria-label="定位原片 1:09:00">1:09:00</button></div><span>他赛马跑到赢他破了成绩说没人跟他赛马明白我意思吗但是后来为什么说你你像他这个短话来说是不是同样的道理你不投牛我投牛所以我他妈能够干得更好</span></li>
+<li><div><button class="ts" type="button" data-seconds="4158.73" aria-label="定位原片 1:09:18">1:09:18</button></div><span>是不是这个道理你还在玩自然流你还在妈踩单车我都开上火箭了现在是不是混捡挂车的被平台打压得很厉害</span></li>
+<li><div><button class="ts" type="button" data-seconds="4172.68" aria-label="定位原片 1:09:32">1:09:32</button></div><span>可以这么理解吧混境挖车的团队今年没几个活得好的当然也不不也不是说一棒子全敲死了也有做得好的也有做得好的我们另说啊现在是不是呃老范现在短期带货好多人打短椅是不是因为</span></li>
+<li><div><button class="ts" type="button" data-seconds="4190.63" aria-label="定位原片 1:09:50">1:09:50</button></div><span>挂车转化不高的原因有的品适合打导引有的品适合直接打挂子有没有这种说法你短影短挂其实都行但是你短影的话它适合个人运作不适合团队运作你像我们打短话就因为团队运作更好去复制</span></li>
+<li><div><button class="ts" type="button" data-seconds="4207.11" aria-label="定位原片 1:10:07">1:10:07</button></div><span>影的话整体的操作的麻烦程度太高了你短挂能请短影也能起不影响兄弟我们之前我们有外放这个授权也好外放给别人去打因为很多人都不来了就我们的素材不打短卦直接打短影</span></li>
+<li><div><button class="ts" type="button" data-seconds="4222.22" aria-label="定位原片 1:10:22">1:10:22</button></div><span>诶也照样卖的好好的然后转化率百分之七十多你告诉我能不能打能打不影响但是他跟我说我打短卦能不能骑一样的我短卦也能打所以他不是是不是说哪种更好而是哪种形式你觉得能行你就用哪种形式跟你个契合你就用哪种的形式不影响啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="4245.74" aria-label="定位原片 1:10:45">1:10:45</button></div><span>头流的可以再说一遍吗小白有点听不懂本质上你就拉成交出价听我的拉成交出价九块九的产品拉最开始出价呃拉七拉六幺六幺五七五三</span></li>
+<li><div><button class="ts" type="button" data-seconds="4260.20" aria-label="定位原片 1:11:00">1:11:00</button></div><span>拉三条出价出呃出价预算拉三百这样还能卡上赔付然后其次 R Y 拉一点六六吧一点六一点七的样子啊抽卡率多少能接受啊百分百太难了我最多百分之五十一个镜头多个挑选现在抽卡率多少</span></li>
+<li><div><button class="ts" type="button" data-seconds="4279.72" aria-label="定位原片 1:11:19">1:11:19</button></div><span>对六零现在出卡率多少现在出卡率现在出口率比较高啊比如说十条里面会有五条我们有百分之五十啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="4294.45" aria-label="定位原片 1:11:34">1:11:34</button></div><span>十条素材吧百分之五十的素材不能用啊短剧短影怎么样最近挺果的短剧短影怎么样最近挺果的你们自己去研究没有我我反正不打这玩意了不打 A I 英广账号发流量视频能不能从账号营销拉到正常账号</span></li>
+<li><div><button class="ts" type="button" data-seconds="4312.47" aria-label="定位原片 1:11:52">1:11:52</button></div><span>你可以尝试一下吧我不建议这么尝试的因为对我来说我这个内容生成的成本反而比我账号成本更高了嗯流量多少算一个层级其实现在没有固定化的层级的这个标准我其实现在也看不出来因为我们是十万</span></li>
+<li><div><button class="ts" type="button" data-seconds="4331.59" aria-label="定位原片 1:12:11">1:12:11</button></div><span>十万二十万三十万会有转折点它会有流量的波动啊五十万也会有一百万也会有但是像之前我们说的一万啊三万啊这种好像都直接被取消掉了嗯</span></li>
+<li><div><button class="ts" type="button" data-seconds="4346.27" aria-label="定位原片 1:12:26">1:12:26</button></div><span>今天晚上不连麦啊不连麦啊我们讲完回答完问题我就下播了嗯不好意思我们下次再连啊英果账号发流量视频哦刚才已经说过了流量多少算一个成绩刚才已经说过了转剧投到多少停投到他自然流出来我就停了</span></li>
+<li><div><button class="ts" type="button" data-seconds="4365.35" aria-label="定位原片 1:12:45">1:12:45</button></div><span>如果资产流不出来我就猛投了再就这样一直投能投一直投能投一直给预算然后一直压价</span></li>
+<li><div><button class="ts" type="button" data-seconds="4381.23" aria-label="定位原片 1:13:01">1:13:01</button></div><span>然后压加到一个合理的数值举个例子我的保板 R Y 是二然后我压价压出来的 R Y 它能够压到二点五左右的样子我就不会再继续往下压了就正常去打打完之后呢出自然六我就把计划关了不出自然六的话算了不出自然流呃我就计划一直拖着</span></li>
+<li><div><button class="ts" type="button" data-seconds="4399.84" aria-label="定位原片 1:13:19">1:13:19</button></div><span>从大的自然流关嘛没出大的自然流计划都不会关一般投到多少波放会出自然流这个没有具体化的数值我有投到一百播放出自按流的我有投到我也有投到八千播放就自自然流了没有具体的数值</span></li>
+<li><div><button class="ts" type="button" data-seconds="4417.40" aria-label="定位原片 1:13:37">1:13:37</button></div><span>头流是不是容易导致住违规是的因为本质上你如果不投流的话你只有一道审核就是平台的基审平台机审完成之后呢你可能到十万的层级二十万的成绩三十万五十万的成绩它会有人审人审完成之后呢</span></li>
+<li><div><button class="ts" type="button" data-seconds="4433.26" aria-label="定位原片 1:13:53">1:13:53</button></div><span>他会进入到一百万就是可能是更高级的人审然后你如果投流的话他又多了一道审核你又不投流的话就是机审你又投流的话还给什么还给一道头流审核头流你们会发现你投流投完之后它会显示在审核中嘛还是要过一道审核的</span></li>
+<li><div><button class="ts" type="button" data-seconds="4453.19" aria-label="定位原片 1:14:13">1:14:13</button></div><span>怎么看投出自然流你自己计算数据嘛你举个例子现在账号后台成交一千块但你头流花了一百块你头流成交两百块那剩下的八八百块钱是什么告诉我八百剩下八百块钱是什么你头流你花了一百块你成交了二百块</span></li>
+<li><div><button class="ts" type="button" data-seconds="4471.97" aria-label="定位原片 1:14:31">1:14:31</button></div><span>你后台整体成交一千块剩下八百块钱是什么是不是自流这个很好算自己去算单素材的头六消耗和单素材的成交金额去评判一下就行了多少播放个开始投我们不不看播放我们看时间半个小时之后头</span></li>
+<li><div><button class="ts" type="button" data-seconds="4490.82" aria-label="定位原片 1:14:50">1:14:50</button></div><span>啊半个小时之后腿还有其他问题吗我们最后四分钟的时间四分钟时间给大家解答一下我们今天的准备下播了嗯</span></li>
+<li><div><button class="ts" type="button" data-seconds="4510.68" aria-label="定位原片 1:15:10">1:15:10</button></div><span>素材付费没打正但是两万波放出自然流了现在自然流今天跑了五百多单如果说自然流尾了是不是去付费拉一波看能不能再出自然流我建议可以这样</span></li>
+<li><div><button class="ts" type="button" data-seconds="4527.86" aria-label="定位原片 1:15:27">1:15:27</button></div><span>我建议可以嗯诶林飞我记得你是不是学员啊你如果是学员的话我们可以连麦可以讲一下近况吗哦对讲剧本哦对对对对我待会再讲一下剧本</span></li>
+<li><div><button class="ts" type="button" data-seconds="4542.43" aria-label="定位原片 1:15:42">1:15:42</button></div><span>讲下剧本运营讲完我再讲一下剧本讲一下剧本我还完成一下我们今天商务布骤的任务跟大家讲一下我们的这个啊我们 AIP 带货咋他妈搁这画画呢</span></li>
+<li><div><button class="ts" type="button" data-seconds="4562.76" aria-label="定位原片 1:16:02">1:16:02</button></div><span>付费没打正我们也有这种案例就付费没打阵 R Y 的话跑一点五几一点五几的 R Y 然后最后我们头流都停了的情况下然后他素材自己跑了五十多万的曝光</span></li>
+<li><div><button class="ts" type="button" data-seconds="4574.93" aria-label="定位原片 1:16:14">1:16:14</button></div><span>五十多万茂光卖了四万多然后我们后面拿出去打错全了啊这种素菜也可以打你这样投流但如果跑到五十万停了你再投流如果说不卡什的情况下你还能够给他投投到一百多万没问题计划是大额小笔还是小额多笔你如果测的话小额多笔</span></li>
+<li><div><button class="ts" type="button" data-seconds="4596.31" aria-label="定位原片 1:16:36">1:16:36</button></div><span>牛果放量的话大个少比嗯现在洗稿用的是哪个工具洗稿的话用D不SIK我个巴顶</span></li>
+<li><div><button class="ts" type="button" data-seconds="4618.35" aria-label="定位原片 1:16:58">1:16:58</button></div><span>金米里金米也可以但金米里大大多学人其实不会翻墙的情况下他们没必要用啊用摩K巴里和 Z 可够用 Z 应该算国内的话属于文字水平最高的一个模型了</span></li>
+<li><div><button class="ts" type="button" data-seconds="4635.74" aria-label="定位原片 1:17:15">1:17:15</button></div><span>提示时找谁来你可以联系一下公司运营啊联系一下公司运营 OK 没问题的话我准备讲剧本了讲剧本的整体的逻辑如果嗯机下拉各各 G PT 不好用吗 PT 可以用啊没问题啊其商模性不重要重要的是你要告诉他你想要什么样的内容</span></li>
+<li><div><button class="ts" type="button" data-seconds="4655.96" aria-label="定位原片 1:17:35">1:17:35</button></div><span>我们分为两个板块啊我接下来的话我用这个白板跟大家演示两个东西一个叫剧本的逻辑二个叫这个运营的逻辑剧本的逻辑和运营逻辑呢大家想听剧本的扣一想听运营的拖二啊我跟大家简单过一下嗯</span></li>
+<li><div><button class="ts" type="button" data-seconds="4677.86" aria-label="定位原片 1:17:57">1:17:57</button></div><span>嗯</span></li>
+<li><div><button class="ts" type="button" data-seconds="4693.26" aria-label="定位原片 1:18:13">1:18:13</button></div><span>剧本大部分都想先听剧本啊嗯行那我今天就跟你们讲一下剧本你绕一下嗯不用</span></li>
+<li><div><button class="ts" type="button" data-seconds="4709.97" aria-label="定位原片 1:18:29">1:18:29</button></div><span>嗯灯有点亮把那个灯关了关关关关关</span></li>
+<li><div><button class="ts" type="button" data-seconds="4727.58" aria-label="定位原片 1:18:47">1:18:47</button></div><span>OK 行这样你们自己横着屏来啊哎或者我视屏看视屏看一下这样可能看不太清</span></li>
+<li><div><button class="ts" type="button" data-seconds="4743.41" aria-label="定位原片 1:19:03">1:19:03</button></div><span>有回放吗有回放回放的话到时候看运营怎么弄嘛嗯 OK 就先这样</span></li>
+<li><div><button class="ts" type="button" data-seconds="4760.71" aria-label="定位原片 1:19:20">1:19:20</button></div><span>反正我们正常不讲剧本我们是分段式的我们要分段式能分开三个板块第一个叫爆分选题</span></li>
+<li><div><button class="ts" type="button" data-seconds="4780.29" aria-label="定位原片 1:19:40">1:19:40</button></div><span>刚才讲完了爆款闪批谁给告诉谁给是会运营给然后再加什么加什么我们现在主要带的产品我还是跟你讲讲完这个点啊叫我们叫剧本的话核心要什么叫要去虫</span></li>
+<li><div><button class="ts" type="button" data-seconds="4798.49" aria-label="定位原片 1:19:58">1:19:58</button></div><span>其次要什么要足够的有内容省淀能力能够留住用户其次还要有个什么这点能够有转化内容能力啊所以我们从这三个维度啊我们要去解决我们要去解决我们的框架问题框架为什么讲这个</span></li>
+<li><div><button class="ts" type="button" data-seconds="4815.96" aria-label="定位原片 1:20:15">1:20:15</button></div><span>呃爆款选题是不是对应的内容已经解决掉了是吧是吧起码你的流量不会差其次讲到我们这个巨虫去虫的话我想了一个核心观点是么诶你知我们也可以论文查成同样一个语句的话我换一句话不同的形式去说就行了</span></li>
+<li><div><button class="ts" type="button" data-seconds="4834.92" aria-label="定位原片 1:20:34">1:20:34</button></div><span>你举个例子我们之前那个后妈的本子报了就后有人用这个后爸的本子打也能抱对吧你用这个后爸的本子打然后再用这个婆媳关系打也能抱你用这个婆媳关系打你再换个角度就是儿媳委屈了或者婆婆委屈</span></li>
+<li><div><button class="ts" type="button" data-seconds="4849.83" aria-label="定位原片 1:20:49">1:20:49</button></div><span>换一个角色形象换个角色的形式他也能报所以去从本质上嘛换角色关系同时还有一个核心命题这么叫中间</span></li>
+<li><div><button class="ts" type="button" data-seconds="4866.30" aria-label="定位原片 1:21:06">1:21:06</button></div><span>原因想清楚因为我们现在主要是以这个调味品为主所以我在中间</span></li>
+<li><div><button class="ts" type="button" data-seconds="4883.44" aria-label="定位原片 1:21:23">1:21:23</button></div><span>我在中间会加一个理由我一般习惯叫它叫切口什么叫切口就是我们因为我们打口友饼嘛所以一般是教别人干嘛做菜对教别人做一道菜</span></li>
+<li><div><button class="ts" type="button" data-seconds="4901.40" aria-label="定位原片 1:21:41">1:21:41</button></div><span>后我们就需要有合适的理由你不能说就是今天我跟我跟他妈的跟伯伯吵架吵着吵着跟伯婆说我给你露一手吧我给你炒到菜吧这个是不是有点扯淡啊是吧所以我们要干嘛找一个合适的理由你像我们拿我们后边那个本子来讲</span></li>
+<li><div><button class="ts" type="button" data-seconds="4918.27" aria-label="定位原片 1:21:58">1:21:58</button></div><span>有刷到我们后妈的你打个幺小姨好吧我看一下有多少人能够理解然后说到我们后妈的应该都知道是吧后妈他是因为什么样的理由然后去学这个呃做这道红烧肉他是不是给有一个理由他想把这道菜炒给他女儿吃</span></li>
+<li><div><button class="ts" type="button" data-seconds="4936.07" aria-label="定位原片 1:22:16">1:22:16</button></div><span>是不是我们就相当于什么找一个能够去展示干嘛展示产品的理由对展示我去江苏菜的理由而这个理由他就可以五花八门了</span></li>
+<li><div><button class="ts" type="button" data-seconds="4952.22" aria-label="定位原片 1:22:32">1:22:32</button></div><span>我班文的话你像我们那个后面的完全是我自己从零到一去编撰的编传的他的核心逻辑什吧就是他想给女儿做一道菜所以他去学了有个大厨讲解那他可不可以把大厨直接请到家里来告诉我也可以他可不可以说他自己之前是个厨师啊然后他女儿并不知道他真实身份</span></li>
+<li><div><button class="ts" type="button" data-seconds="4972.53" aria-label="定位原片 1:22:52">1:22:52</button></div><span>然后他今天就在家里面直接给大家展示的这道菜是怎样做的能不能行告诉我也能行不影响还是四毫的切入就 OK 了 OK 加一个理由是什么就叫什么教做菜嘛教做菜我问你问就教做菜这个事情上市面上是不是</span></li>
+<li><div><button class="ts" type="button" data-seconds="4990.84" aria-label="定位原片 1:23:10">1:23:10</button></div><span>有很多成功的案子我在开头就跟大家讲过了有什么有这个猪拍的有这个真人出镜的是不是都有</span></li>
+<li><div><button class="ts" type="button" data-seconds="5007.64" aria-label="定位原片 1:23:27">1:23:27</button></div><span>这些是不是有转化好的数据我直接把它融入进来不就行了吗我营销我是不是已经都解决了营销是不是已经都解决了因为他在他们的交务赛的内容里面就直接回画观察营销当然他们没有这种营销内容不影响</span></li>
+<li><div><button class="ts" type="button" data-seconds="5028.68" aria-label="定位原片 1:23:48">1:23:48</button></div><span>干嘛基于我们自己对产品的理解编一套出来的就行啊不影响所以加特菜数不是爆款选题加这个展示产品的理由再加一个什么东西</span></li>
+<li><div><button class="ts" type="button" data-seconds="5048.34" aria-label="定位原片 1:24:08">1:24:08</button></div><span>货款选题本质上解决什么问题解决流量问题吗加什么加什么</span></li>
+<li><div><button class="ts" type="button" data-seconds="5061.56" aria-label="定位原片 1:24:21">1:24:21</button></div><span>加一个产品展示展示切口解决什么问题解决转化问题嘛这两万了是不是我说三段是再加一个什么正能量这位</span></li>
+<li><div><button class="ts" type="button" data-seconds="5080.56" aria-label="定位原片 1:24:40">1:24:40</button></div><span>你们最近是不是会有人会被拍那个叫什么来着那对不是我们会有一个东西叫做呃内容没变公夫良从嘛违规了吗</span></li>
+<li><div><button class="ts" type="button" data-seconds="5096.39" aria-label="定位原片 1:24:56">1:24:56</button></div><span>OK 内容违背公司要求嘛我们加一个正能量结尾就行了你不管是谁开口有矛盾然后最后一定是和解和解加一个正能量讲述了一个道理我们呃儿媳跟婆婆相处应该怎样怎样怎样</span></li>
+<li><div><button class="ts" type="button" data-seconds="5112.42" aria-label="定位原片 1:25:12">1:25:12</button></div><span>啊老公和老婆相处应该怎样怎样一家人应该怎样怎样和和睦睦的然后再要什么要什么要互动是吧如果你也喜欢是吧我们做的这种你也觉得我们这一家家庭隔睦的话在评论区打一个家和万事兴</span></li>
+<li><div><button class="ts" type="button" data-seconds="5129.95" aria-label="定位原片 1:25:29">1:25:29</button></div><span>你如果觉得你喜欢的人也喜欢在家里面做菜的话你给我打呃也把这个视频转发给你爱的人吧是吧要互动要转发要转发这平台要的什么平台要的核心数据诶会问一个问题啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="5148.32" aria-label="定位原片 1:25:48">1:25:48</button></div><span>就老范为什么说这次平台的核心数据核心数据不应该是点赞不应该是评论啊不是不应该是点赞不应该是那个爱心站吗啊其实这东西平台考究我自己的体感而言啊就是你只要转发好的它的转化一定好你只要互动多了它流量一定好所以这是什么流量</span></li>
+<li><div><button class="ts" type="button" data-seconds="5169.25" aria-label="定位原片 1:26:09">1:26:09</button></div><span>这是转化这是自我理解啊所以本质上我们的剧本就等于三段式是不是三段式选题解决什么问题流量问题下一个是产品展示的切果是吧我得找个理由教你做菜吧对吧</span></li>
+<li><div><button class="ts" type="button" data-seconds="5187.72" aria-label="定位原片 1:26:27">1:26:27</button></div><span>我这理由找个理由做这个教程吧是吧解决我什么问题解决我们的转化问题转化问题完事之后呢再一个正能量解尾解决什么问题解就违规问题我们这个只要有正能量的为的我违规生诉率非常高然后最后是什么要互动要转化解决嘛我这也熟了这是自我理解流量和转化问题</span></li>
+<li><div><button class="ts" type="button" data-seconds="5207.27" aria-label="定位原片 1:26:47">1:26:47</button></div><span>OK 那就是关于这个剧本这一块嗯开哦这样发能不能理解这样写能不能理解这关于剧本的一整个板块这个其实本质上就框架</span></li>
+<li><div><button class="ts" type="button" data-seconds="5225.28" aria-label="定位原片 1:27:05">1:27:05</button></div><span>框架所有的内容还得你们自己去理解然后自己做出来去实践然后得到这个流量数据反馈之后才知道怎样去调整反正逻辑要对虽然说他们可以去听这种降制的内容但是不是说什么样的降制内容它都能够带来流量的嗯</span></li>
+<li><div><button class="ts" type="button" data-seconds="5244.65" aria-label="定位原片 1:27:24">1:27:24</button></div><span>能理解吗嗯不是元哥你在直播间你想这业干啥你你也要做这种内容吗嗯聊报课可以好</span></li>
+<li><div><button class="ts" type="button" data-seconds="5264.26" aria-label="定位原片 1:27:44">1:27:44</button></div><span>我们干这个 AI 内容呢包括刚才那个林飞也是我们的学员啊今天的话也他不是说他妈干了五百多单吗这个的话如果说有想报这个有想学这个 AI 内容的也可以联系我们公司运营然报我们的这个</span></li>
+<li><div><button class="ts" type="button" data-seconds="5282.81" aria-label="定位原片 1:28:02">1:28:02</button></div><span>呃这个 AI 的训练营 AI 的训练营嗯但是如果说你们没有这个头流预算或者没有这个内容的预算就不用了你们自己老老实实去干点其他的吧因为这个东西必须要有这个预算你如果说自己本身身上就有负债</span></li>
+<li><div><button class="ts" type="button" data-seconds="5301.62" aria-label="定位原片 1:28:21">1:28:21</button></div><span>或者说本身就不能说接受这个嗯长期的投入那建议这个项目就不要捧啊快报很干我不是拖林飞你刚才不是想上麦吗啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="5316.22" aria-label="定位原片 1:28:36">1:28:36</button></div><span>你有问题的话可以打后妈的灵感本质灵感来自于红果吗韩总其实后妈的本质灵感不是来自于红果后妈的不是来自于红果但是那个大学生是来自于红果啊已经加入了社群报课有优惠吗</span></li>
+<li><div><button class="ts" type="button" data-seconds="5330.92" aria-label="定位原片 1:28:50">1:28:50</button></div><span>这个你联系公司的商务就行了啊我们一般社群都是统一的价格因为你如果说开发这种折扣的话对其他会员来说是不公平的啊点错了老范有问题我请你问 OK OK 没问题没问题 OK 嗯林飞今天今天卖了多少单啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="5350.43" aria-label="定位原片 1:29:10">1:29:10</button></div><span>我看你刚才发消息你今今天干了五百单了是吗自然流跑的你内容的话你其实可以在运营群里面你直接问这个时候我应该怎样去投流啊我们公司我们那个群里面有投手会跟你讲我们应该怎样去投流让他的数据更加稳定我们一般起量的情况下我们还是会搞点小额的预算去投流去托底啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="5372.17" aria-label="定位原片 1:29:32">1:29:32</button></div><span>卡了吗应该不卡吧我这刚搞的网络然后运营的话我再给大家去重新诠释一遍吧运营的话再给大家重新诠释一遍呃我们现在是 OK 啊再留四分钟吧</span></li>
+<li><div><button class="ts" type="button" data-seconds="5390.56" aria-label="定位原片 1:29:50">1:29:50</button></div><span>红果上找爆款如果快速的找出来有没有方法说一下呗没方法我就他妈纯刷纯刷一下现在流量好的素材然后刷完之后他这个能不能用到我的产品上面你如果能用我就直接用了如果不能用就继续刷了啊短剧投出资在流之前投产能打正吗能能</span></li>
+<li><div><button class="ts" type="button" data-seconds="5411.32" aria-label="定位原片 1:30:11">1:30:11</button></div><span>能证啊能证我看一下我们今天的计划报吧啊把这电视机关了</span></li>
+<li><div><button class="ts" type="button" data-seconds="5426.07" aria-label="定位原片 1:30:26">1:30:26</button></div><span>哦不用管你再清新切移清切移我待会跟大家讲一下运营的内容啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="5453.26" aria-label="定位原片 1:30:53">1:30:53</button></div><span>你像你们关于这个运营这一块要的我们这边你看这是整体的排班</span></li>
+<li><div><button class="ts" type="button" data-seconds="5459.82" aria-label="定位原片 1:30:59">1:30:59</button></div><span>是我们这个整个运营体系前端中端后端嘛前端是负责一个选品还有素材内容的嘛然后再往下走就是我们的账号运营了账号运营素材发布的时间还有头流整体的管理是不是几个班次九点下午晚上</span></li>
+<li><div><button class="ts" type="button" data-seconds="5478.72" aria-label="定位原片 1:31:18">1:31:18</button></div><span>有晚上十点然后再往下走就是我们的账号运营节奏哦哦不对不对再往下做我们诶哦对这是账号的内容发布账号的管理每个点排班都比较细然后会对应到不同的人员去运营管理</span></li>
+<li><div><button class="ts" type="button" data-seconds="5498.87" aria-label="定位原片 1:31:38">1:31:38</button></div><span>这是关于我们的这个运营板块 OK 关于这个刚才讲的剧本有没有没听懂的没听懂的可以把问题打在公屏上我们最后留两分钟时间跟大家讲一下这个剧本然后再跟大家讲一下运营我今天就下播了</span></li>
+<li><div><button class="ts" type="button" data-seconds="5516.88" aria-label="定位原片 1:31:56">1:31:56</button></div><span>好今天就下播了</span></li>
+<li><div><button class="ts" type="button" data-seconds="5549.29" aria-label="定位原片 1:32:29">1:32:29</button></div><span>规避违规再说我刚才已经讲过了就像我们涉及到这个</span></li>
+<li><div><button class="ts" type="button" data-seconds="5554.77" aria-label="定位原片 1:32:34">1:32:34</button></div><span>呃叫什么来着啊违背公司良俗的啊结尾就是正能量结尾不管你什么矛盾都加一个正能量结尾正能量加总结嗯对啊就是正能量加总结然后其他的违背我建议啊各位</span></li>
+<li><div><button class="ts" type="button" data-seconds="5571.77" aria-label="定位原片 1:32:51">1:32:51</button></div><span>我为什么强调 A I P 这个概念啊就是你用自己的形象我们真的生诉率生生处通过率会很高我这里我给你们看一下吧你去拿一下我笔记本我的那个那边那边工位上面我工位上面那个</span></li>
+<li><div><button class="ts" type="button" data-seconds="5588.73" aria-label="定位原片 1:33:08">1:33:08</button></div><span>那个笔记本里面呢都要存档我们各个不同的出境人员的身份证手持身份证的照片我们生叔通过率不收百分之百吧百分之七八十肯定有啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="5604.12" aria-label="定位原片 1:33:24">1:33:24</button></div><span>老范你们的账号都是几条流量视频几条营销视频按照一个周期放一般的话二加一吧两条流量加一条营销这样啊一个周期</span></li>
+<li><div><button class="ts" type="button" data-seconds="5632.50" aria-label="定位原片 1:33:52">1:33:52</button></div><span>你看这我们上上上个月一个运营做的数据</span></li>
+<li><div><button class="ts" type="button" data-seconds="5637.05" aria-label="定位原片 1:33:57">1:33:57</button></div><span>一百七十五万啊一个运营做的数据这个这个是讲到我们的纯利润四十三万</span></li>
+<li><div><button class="ts" type="button" data-seconds="5657.24" aria-label="定位原片 1:34:17">1:34:17</button></div><span>有没有热招品牌的授权这个研究这玩意应该是热闹品牌不影响哦我没有我没没有高这些你看啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="5668.38" aria-label="定位原片 1:34:28">1:34:28</button></div><span>我们所有出境人全部都要这个手持身份证这都都是手持身份证的这个照片然后用这个照片去申诉（此处省略与身份材料有关的人员昵称）</span></li>
+<li><div><button class="ts" type="button" data-seconds="5683.51" aria-label="定位原片 1:34:43">1:34:43</button></div><span>这个成受通过率会高很多你只要出境人是你自己这这成受率还是蛮高的短期授权玩法怎么玩授权玩法怎么玩授权的话那个你联系公司运营嘛它那有流程啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="5699.44" aria-label="定位原片 1:34:59">1:34:59</button></div><span>他有流钱 OK K 下关灯我再跟大家讲一下运营讲完运营下播了嗯关灯 OK 再跟大家讲一下这个运营板块运营的话我刚才讲过了</span></li>
+<li><div><button class="ts" type="button" data-seconds="5719.20" aria-label="定位原片 1:35:19">1:35:19</button></div><span>前端周端后端其实后来大多数人都接接触不到就链接管理啊运营管理啊不是那个链接管理后端私语管理啊啥的这大家都接触不到因为前端的话刚才讲过了</span></li>
+<li><div><button class="ts" type="button" data-seconds="5735.07" aria-label="定位原片 1:35:35">1:35:35</button></div><span>是吧选品选题再到这个编剧生成选品选题再到这个编剧根据你的选品选题去编剧本然后再到生成啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="5753.22" aria-label="定位原片 1:35:53">1:35:53</button></div><span>这是一套体系然后选品选题谁来做运营做编剧谁来做就编剧自己做嘛生成谁来做出打点一次中端是吧四叫什么账号运营</span></li>
+<li><div><button class="ts" type="button" data-seconds="5773.15" aria-label="定位原片 1:36:13">1:36:13</button></div><span>有什么问题投流吧消号运营同样重干人事做完直接发就行了然后投流起来做投水嗯然后这里面就会涉及到一个点就是涉及到刚才那个兄弟问到的点是吧</span></li>
+<li><div><button class="ts" type="button" data-seconds="5790.99" aria-label="定位原片 1:36:30">1:36:30</button></div><span>我的这个原创素材如何运营我的这个爆款如何授权运营</span></li>
+<li><div><button class="ts" type="button" data-seconds="5812.53" aria-label="定位原片 1:36:52">1:36:52</button></div><span>如果是原创素材是吧如何运营我们基本上就是二战一两条流量带一条营销嗯两条流量带一条营销我们差不多就是这种运营决构然后发上去之后直接投手投嘛就没什么差里不道的技巧</span></li>
+<li><div><button class="ts" type="button" data-seconds="5832.02" aria-label="定位原片 1:37:12">1:37:12</button></div><span>核心还是什么核心还是剧本本身剧本内容好其次啊就是我们报款如何授权你说我报款如果是二十四小时之内的爆款我们是可以无限授权</span></li>
+<li><div><button class="ts" type="button" data-seconds="5854.25" aria-label="定位原片 1:37:34">1:37:34</button></div><span>二小时四小时之外的十个能怎么干这个打上去第一遍啊第一天不头留能跑自然流旋转啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="5869.43" aria-label="定位原片 1:37:49">1:37:49</button></div><span>第一天过完第二天开始头略投什么投不跑的这个已经给你们测试过了就你不跑的素材然后授权不跑的素材你再去投六跟刺己自己也能好啊可跑</span></li>
+<li><div><button class="ts" type="button" data-seconds="5886.32" aria-label="定位原片 1:38:06">1:38:06</button></div><span>懂我意思吗啊这是我们一整套运营体系很简单啊然后其实就是二创了二创跟授权的逻辑差不多嗯嗯每天三条谁让你每天三条了</span></li>
+<li><div><button class="ts" type="button" data-seconds="5903.04" aria-label="定位原片 1:38:23">1:38:23</button></div><span>谁让你每天上吊看每天上吊到哪之后基本上就是一周一一一周差不多发个三条差不多了 OK 还有其他问题吗没有其他问题我们准备下播了兄弟们再跟大家强调一遍啊如果想做这个 AI 录的生成</span></li>
+<li><div><button class="ts" type="button" data-seconds="5921.56" aria-label="定位原片 1:38:41">1:38:41</button></div><span>嗯你们也可以来线下来看一下我们公司我们现在一百应该是一百九十多号人然后全部都是干这个 AI 短剧啊也不是全部干 AI 电商了我们也有那种挂载</span></li>
+<li><div><button class="ts" type="button" data-seconds="5936.36" aria-label="定位原片 1:38:56">1:38:56</button></div><span>原生剧场还有我们的 A I 的电商啊整个板块都有所以内容生成板块我们应该是走得比较前面的然后其次是关于这个整体的电商运营管理老范干视频号也干了将近四年的时间了相信老范靠谱啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="5952.17" aria-label="定位原片 1:39:12">1:39:12</button></div><span>没有其他问题我们就今天准备下播了啊想报课的呢直接去联系我们公司的商务就行会给大家讲得比较体系化啊我直接给大家看一个东西就行了我们是所有的所有东西必须标准化啊关于我们的</span></li>
+<li><div><button class="ts" type="button" data-seconds="5968.37" aria-label="定位原片 1:39:28">1:39:28</button></div><span>整体的公司的战略这是我们公司的战略思维导图啊然后还有管理体系啊然后其次是关于这个呃商务部这是关于商务就是今天直播其实也是商属于商务的一个范畴我们的会员和学员如何维信啊一整套体系</span></li>
+<li><div><button class="ts" type="button" data-seconds="5986.46" aria-label="定位原片 1:39:46">1:39:46</button></div><span>啊必须标准必须负责然后就是项目部项目是我们的一整套内容生成体系还有一整套运营管理体系啊全部都有然后再到运营部运营部是我们的一整套头流运营账号复制所有的体系你们如果说只是想学一个技能啊</span></li>
+<li><div><button class="ts" type="button" data-seconds="6006.37" aria-label="定位原片 1:40:06">1:40:06</button></div><span>只是想学这个 AI 短剧人嗯找谁都行啊生成很简单如果想学运营又想学这个利用生成还想学如何复制如何做好公司内容管理啊找我们可以啊 OK K 今天就介绍到这里我们最后这是一个软广</span></li>
+<li><div><button class="ts" type="button" data-seconds="6024.09" aria-label="定位原片 1:40:24">1:40:24</button></div><span>最后今天讲了很长的时间的关我讲了一个半小时然后最后是花了两分钟跟你们讲讲完了我们的产品第一天跑站留二十四小时之后再去投溜嘛授权是这样的啊授权是这样 AI P 短过带货周一明天开课感兴趣就可以心运哦这是水平哦</span></li>
+<li><div><button class="ts" type="button" data-seconds="6045.08" aria-label="定位原片 1:40:45">1:40:45</button></div><span>行那今天的话讲解就到这里还有其他问题我们最后保持三分钟嘛三分钟在线给大家解答一下没问题我们就准备下播了啊嗯</span></li>
+<li><div><button class="ts" type="button" data-seconds="6061.22" aria-label="定位原片 1:41:01">1:41:01</button></div><span>搞个回放了老范来晚了就来晚了来晚了没有回放不守时 OK 嗯那行今天晚上就先这样嗯准备下播了</span></li>
+<li><div><button class="ts" type="button" data-seconds="6082.17" aria-label="定位原片 1:41:22">1:41:22</button></div><span>马老师与你们同在拜拜拜拜拜拜</span></li></ul>
+</section>
+<footer>资料来自《AIP短剧带货专题（直播回放）.mp4》。分析依据为整段音频本地转录、关键画面取帧及重点片段核对。共收录 342 个有口播的时间段。</footer>
+</main>
+</div>
+<dialog class="image-view" id="image-view" aria-labelledby="image-caption"><div class="image-controls"><strong id="image-caption"></strong><form method="dialog"><button type="submit">关闭</button></form></div><img id="image-full" alt=""></dialog>
+
+</body>
+</html>

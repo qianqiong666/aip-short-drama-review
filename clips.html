@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="三个直播精选案例，一次看懂 AI 短剧怎么写、怎么选品、怎么复盘转化。">
+<meta property="og:title" content="AIP 短剧带货复盘">
+<meta property="og:description" content="三个真实案例，拆解转化、换品和剧本里的商品切口。">
+<meta property="og:image" content="whiteboard.jpg">
+<title>AIP 短剧带货复盘</title>
+<link rel="stylesheet" href="style.css">
+<script src="content.js" defer></script>
+<script src="player.js" defer></script>
+</head>
+<body id="top">
+<header class="mast wrap">
+  <a class="brand" href="#top"><span aria-hidden="true"></span>AIP 短剧带货复盘</a>
+  <nav aria-label="页面导航"><a href="#watch">看切片</a><a href="#notes">看复盘</a><a href="#transcript">搜字幕</a><a href="./">完整复盘</a></nav>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="heading">
+    <div class="intro">
+      <p class="eyebrow">直播回放 · 精选切片</p>
+      <h1 id="heading">短剧怎么<br>把货<span>卖出去</span>？</h1>
+      <p class="lead">从一条 50 万播放却只成交 5 单的视频讲起，拆解怎么复盘转化、怎么换品复测，以及怎么给商品一个出场的理由。</p>
+      <p class="full-review-link"><a class="text-link" href="./">打开完整版直播复盘</a></p>
+      <div class="playlist" id="playlist" aria-label="切片列表"></div>
+    </div>
+    <div class="watch" id="watch">
+      <div class="display">
+        <video id="clip-video" controls playsinline preload="metadata" poster="clip-01.jpg" aria-label="切片视频">
+          <source src="clip-01-web.mp4" type="video/mp4">
+          <a href="clip-01-web.mp4">打开视频文件</a>
+        </video>
+        <button id="start-play" type="button" aria-label="播放当前切片"><span aria-hidden="true">▶</span></button>
+      </div>
+      <div class="watch-meta"><span id="watch-origin">原片 12:53</span><a id="download" href="clip-01-web.mp4" download>下载 MP4</a></div>
+      <p id="play-status" class="visually-hidden" aria-live="polite"></p>
+    </div>
+  </section>
+  <section class="notes" id="notes" aria-labelledby="notes-heading">
+    <div class="section-title">
+      <div><p class="eyebrow">从回放到下一条片</p><h2 id="notes-heading">六个复盘要点</h2></div>
+      <a class="text-link" href="https://www.alipan.com/s/C6AngJTq4TT" target="_blank" rel="noopener">阿里云盘完整回放</a>
+    </div>
+    <div class="note-grid">
+      <article><span class="tag">踩坑与定位</span><h3>拆开看播放、成交和退款</h3><p>50 万播放，成交 5 单，最终留下 2 单。沿播放、商品点击、成交、退款找断点，回看商品第一次露出时有没有明确的下单理由。</p><button class="jump" data-id="1" data-time="0">播放片段 · 原片 12:53</button></article>
+      <article><span class="tag">带货</span><h3>保留脚本，换同类商品复测</h3><p>红烧酱点转从约 25% 掉到十几个点，换成糖醋汁并复用脚本后回到 26%，随后又回落。点转为讲者案例口径，回放没有披露精确分母。</p><button class="jump" data-id="2" data-time="6.53">播放换品数据 · 原片 35:07</button></article>
+      <article><span class="tag">剧本</span><h3>让人物动机带出商品</h3><p>后妈想把红烧肉做给女儿吃，才有理由下厨。用关系和矛盾打开故事，靠人物行动带出商品，最后收掉开场的矛盾。</p><button class="jump" data-id="3" data-time="6.77">播放人物动机 · 原片 1:22:13</button></article>
+      <article><span class="tag">选题与选品</span><h3>先确定谁会看、谁会买</h3><p>写下“谁在什么场景为什么会买”。留在同一类目积累商品用法、价格对比和用户疑虑，选题与商品受众一起核对。</p><small>据原片 29:04、31:30</small></article>
+      <article><span class="tag">制作</span><h3>先查相邻镜头，再决定重抽</h3><p>看谁在说话、谁在反应，再查视线站位、表情、动作方向和商品包装。优先修影响故事理解和产品展示的镜头。</p><small>据原片 56:26、57:00</small></article>
+      <article><span class="tag">运营</span><h3>按素材把账算清楚</h3><p>在同一时间窗记录自然流和付费归因，同时计入退款、投流、素材和人力成本。团队举例先小额多笔测，再按真实盈亏决定是否放量。</p><small>据原片 1:10:45、1:14:13</small></article>
+    </div>
+    <div class="reference-grid">
+      <figure><a href="whiteboard.jpg" target="_blank" rel="noopener" aria-label="打开剧本白板大图"><img src="whiteboard.jpg" alt="直播回放里拆解人物动机和商品切口的白板" loading="lazy"></a><figcaption>剧本拆解白板</figcaption></figure>
+      <figure><a href="workflow.jpg" target="_blank" rel="noopener" aria-label="打开制作流程大图"><img src="workflow.jpg" alt="直播回放里的短剧制作流程脑图" loading="lazy"></a><figcaption>制作流程脑图</figcaption></figure>
+    </div>
+  </section>
+  <section id="transcript" class="transcript" aria-labelledby="transcript-heading">
+    <div class="section-title"><div><p class="eyebrow">三条切片 · 逐句定位</p><h2 id="transcript-heading">可搜索字幕</h2></div></div>
+    <label for="query">搜索口播关键词</label>
+    <input id="query" type="search" placeholder="例如：50 万、转化、女儿" autocomplete="off" spellcheck="false">
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <div id="results" class="results"></div>
+  </section>
+</main>
+<footer class="wrap footer"><span>来源 · AIP 短剧带货专题直播回放</span><a href="#top">回到顶部</a></footer>
+</body>
+</html>
